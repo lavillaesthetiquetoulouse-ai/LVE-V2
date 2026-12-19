@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { X, Settings, Check } from 'lucide-react';
+import { X, Settings } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export function CookieBanner() {
@@ -71,51 +71,49 @@ export function CookieBanner() {
         initial={{ y: 100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: 100, opacity: 0 }}
-        className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-neutral-200 shadow-xl"
+        role="region"
+        aria-label="Gestion des cookies"
+        className="fixed bottom-0 inset-x-0 z-[60] max-h-[85dvh] overflow-y-auto bg-white border-t border-neutral-200 shadow-xl"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
-        <div className="container py-4">
+        <div className="container py-3 sm:py-4">
           {!showSettings ? (
-            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-              <div className="flex-1">
-                <h3 className="font-semibold text-neutral-900 mb-2">
-                  Gestion des cookies
-                </h3>
-                <p className="text-sm text-neutral-600 leading-relaxed">
-                  Nous utilisons des cookies pour améliorer votre expérience et analyser notre audience.
-                  Consultez notre{' '}
-                  <a href="/politique-de-confidentialite/" className="text-brand hover:underline">
-                    politique de confidentialité
-                  </a>{' '}
-                  pour plus d'informations.
-                </p>
-              </div>
-              <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 lg:gap-6">
+              <p className="text-sm text-neutral-700 leading-snug">
+                Avec votre accord, nous utilisons des cookies de mesure d’audience et de marketing.{' '}
+                <a href="/politique-de-confidentialite/" className="text-neutral-900 underline underline-offset-2">
+                  En savoir plus
+                </a>
+              </p>
+              <div className="grid grid-cols-2 sm:flex sm:items-center gap-x-2 lg:gap-3 shrink-0">
                 <button
-                  onClick={() => setShowSettings(true)}
-                  className="btn-secondary text-sm"
-                >
-                  <Settings className="w-4 h-4" />
-                  Personnaliser
-                </button>
-                <button
+                  type="button"
                   onClick={rejectAll}
-                  className="btn-secondary text-sm"
+                  className="min-h-[44px] rounded-full border border-neutral-300 px-3 text-sm font-medium text-neutral-900 hover:bg-neutral-100"
                 >
-                  Refuser
+                  Tout refuser
                 </button>
                 <button
+                  type="button"
                   onClick={acceptAll}
-                  className="btn-primary-villa text-sm"
+                  className="min-h-[44px] rounded-full border border-neutral-300 px-3 text-sm font-medium text-neutral-900 hover:bg-neutral-100"
                 >
-                  <Check className="w-4 h-4" />
                   Tout accepter
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowSettings(true)}
+                  className="col-span-2 sm:order-first inline-flex items-center justify-center gap-2 min-h-[44px] px-3 text-sm font-medium text-neutral-800 hover:underline"
+                >
+                  <Settings className="w-4 h-4" aria-hidden="true" />
+                  Personnaliser
                 </button>
               </div>
             </div>
           ) : (
             <div>
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-semibold text-neutral-900">
+                <h3 className="text-lg font-semibold text-neutral-900">
                   Préférences des cookies
                 </h3>
                 <button
@@ -130,46 +128,49 @@ export function CookieBanner() {
               <div className="space-y-4 mb-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4 className="font-medium text-neutral-900">Cookies nécessaires</h4>
+                    <h4 className="text-base font-medium text-neutral-900">Cookies nécessaires</h4>
                     <p className="text-sm text-neutral-600">
                       Indispensables au fonctionnement du site
                     </p>
                   </div>
                   <input
                     type="checkbox"
+                    aria-label="Cookies nécessaires"
                     checked={preferences.necessary}
                     disabled
-                    className="rounded border-neutral-300"
+                    className="w-5 h-5 shrink-0 rounded border-neutral-300"
                   />
                 </div>
 
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4 className="font-medium text-neutral-900">Cookies d'analyse</h4>
+                    <h4 className="text-base font-medium text-neutral-900">Cookies d'analyse</h4>
                     <p className="text-sm text-neutral-600">
                       Nous aident à comprendre l'utilisation du site
                     </p>
                   </div>
                   <input
                     type="checkbox"
+                    aria-label="Cookies d’analyse"
                     checked={preferences.analytics}
                     onChange={(e) => setPreferences(prev => ({ ...prev, analytics: e.target.checked }))}
-                    className="rounded border-neutral-300 text-brand focus:ring-brand"
+                    className="w-5 h-5 shrink-0 rounded border-neutral-300 text-brand focus:ring-brand"
                   />
                 </div>
 
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4 className="font-medium text-neutral-900">Cookies marketing</h4>
+                    <h4 className="text-base font-medium text-neutral-900">Cookies marketing</h4>
                     <p className="text-sm text-neutral-600">
                       Utilisés pour personnaliser la publicité
                     </p>
                   </div>
                   <input
                     type="checkbox"
+                    aria-label="Cookies marketing"
                     checked={preferences.marketing}
                     onChange={(e) => setPreferences(prev => ({ ...prev, marketing: e.target.checked }))}
-                    className="rounded border-neutral-300 text-brand focus:ring-brand"
+                    className="w-5 h-5 shrink-0 rounded border-neutral-300 text-brand focus:ring-brand"
                   />
                 </div>
               </div>
