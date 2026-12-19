@@ -425,10 +425,7 @@ export default function SoinsPage() {
                   <div
                     key={soinKey}
                     id={soinKey}
-
-
-
-                    className="group bg-white rounded-2xl shadow-lg border border-neutral-200 overflow-hidden hover:shadow-xl transition-all duration-300 hover:border-brand/20 hover:-translate-y-1"
+                    className="group scroll-mt-24 [content-visibility:auto] [contain-intrinsic-size:auto_1250px] md:[contain-intrinsic-size:auto_840px] bg-white rounded-2xl shadow-lg border border-neutral-200 overflow-hidden hover:shadow-xl transition-all duration-300 hover:border-brand/20 hover:-translate-y-1"
                   >
                     <div className="p-4 sm:p-6 lg:p-8">
                       <div className="grid md:grid-cols-2 items-center gap-6 lg:gap-10 mb-6">
@@ -464,10 +461,10 @@ export default function SoinsPage() {
                       {/* Détails complets */}
                       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-6">
                         <div>
-                          <h4 className="font-semibold text-lg text-neutral-900 mb-4 flex items-center gap-2">
+                          <h3 className="font-semibold text-lg text-neutral-900 mb-4 flex items-center gap-2">
                             <Star className="w-5 h-5 text-brand" />
                             Détails du traitement
-                          </h4>
+                          </h3>
                           <div className="space-y-3">
                             {soin.details.map((detail, detailIndex) => (
                               <div key={detailIndex} className="flex items-start gap-3">
@@ -487,9 +484,9 @@ export default function SoinsPage() {
                               <div className="transition-all duration-300 group-hover:scale-110 group-hover:rotate-12">
                                 <Thermometer className="w-5 h-5 text-brand transition-colors duration-300 group-hover:text-brand-hover" />
                               </div>
-                              <h4 className="font-semibold text-lg text-brand transition-colors duration-300 group-hover:text-brand-hover">
+                              <h3 className="font-semibold text-lg text-brand transition-colors duration-300 group-hover:text-brand-hover">
                                 Tarification personnalisée
-                              </h4>
+                              </h3>
                             </div>
                             <p className="text-sm text-neutral-700 leading-relaxed transition-colors duration-300 group-hover:text-neutral-800">
                               Les tarifs dépendent de la zone à traiter, de votre type de peau et du protocole personnalisé.
@@ -531,8 +528,6 @@ export default function SoinsPage() {
               {/* Message si aucun résultat */}
               {filteredSoins.length === 0 && (
                 <div
-
-
 
                   className="text-center py-16"
                 >

@@ -422,7 +422,7 @@ export function Footer() {
                 WebFitYou
               </a>
             </div>
-            <div className="text-xs text-neutral-500 max-w-md text-center lg:text-right">
+            <div className="text-xs text-neutral-300 max-w-md text-center lg:text-right">
               <strong>Avertissement médical :</strong> Les informations présentes sur ce site
               sont à titre informatif et ne remplacent pas une consultation médicale personnalisée.
               Seul un médecin peut établir un diagnostic et prescrire un traitement adapté.

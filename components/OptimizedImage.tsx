@@ -49,6 +49,7 @@ export function OptimizedImage({
     <div className={`relative overflow-hidden ${className}`}>
       <Image
         src={optimizedSrc}
+        unoptimized={src.startsWith('/favicon/')}
         alt={alt}
         width={fill ? undefined : width}
         height={fill ? undefined : height}
