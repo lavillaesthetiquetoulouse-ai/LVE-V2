@@ -1,12 +1,13 @@
 'use client';
 
-import Model from './greffe-cheveux-toulouse/Model';
+import Image from 'next/image';
+import { hairImage } from './greffe-cheveux-toulouse/images';
 import { Hero } from '@/components/hero';
 import { Testimonials } from '@/components/testimonials';
 import { FAQ } from '@/components/faq';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
-import { Calendar, ArrowRight, Zap, Droplets, Sparkles, Heart, Shield, Star } from 'lucide-react';
+import { Calendar, ArrowRight, ScanFace, Syringe, Sparkles, Zap, Droplets } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const testimonials = [
@@ -73,8 +74,6 @@ export default function HomePage() {
           secondaryButtonHref="/actes/"
         />
         
-        <Model home />
-
         {/* Featured Services */}
         <section id="soins" className="scroll-mt-20 py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-white to-neutral-50/50">
           <div className="container">
@@ -111,13 +110,7 @@ export default function HomePage() {
               <div className="lg:order-2 space-y-6 sm:space-y-8">
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-neutral-100 to-neutral-200 rounded-2xl flex items-center justify-center hover-scale">
-                    <img loading="lazy" decoding="async"
-                      src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/traitement-facial.png"
-                      alt="Icône traitement facial"
-                      className="w-6 h-6 sm:w-8 sm:h-8"
-                      width="32"
-                      height="32"
-                    />
+                    <Syringe className="w-6 h-6 sm:w-8 sm:h-8 text-neutral-800" strokeWidth={1.5} aria-hidden="true" />
                   </div>
                   <div>
                     <h3 
@@ -140,19 +133,19 @@ export default function HomePage() {
                   restauration des volumes. Résultats harmonieux et subtils. 
                   Tarifs personnalisés selon la zone traitée, évalués lors de la consultation médicale.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4">
                   <a
-                    href="/blog/"
+                    href="/actes/injection-acide-hyaluronique/"
                     className="btn-primary-villa justify-center sm:justify-start"
                   >
-                    Découvrir
+                    Acide hyaluronique
                     <ArrowRight className="w-5 h-5" />
                   </a>
                   <a
-                    href="/actes/"
+                    href="/actes/injection-levres/"
                     className="btn-secondary justify-center sm:justify-start"
                   >
-                    Soins injections
+                    Injections des lèvres
                   </a>
                 </div>
               </div>
@@ -185,13 +178,7 @@ export default function HomePage() {
               <div className="space-y-6 sm:space-y-8">
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-brand-subtle to-laser-subtle rounded-2xl flex items-center justify-center hover-scale">
-                    <img loading="lazy" decoding="async"
-                      src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Morpheus8%20machine-dr-baron-la-villa-esthetique.png"
-                      alt="Icône Morpheus8"
-                      className="w-6 h-6 sm:w-8 sm:h-8"
-                      width="32"
-                      height="32"
-                    />
+                    <Sparkles className="w-6 h-6 sm:w-8 sm:h-8 text-neutral-800" strokeWidth={1.5} aria-hidden="true" />
                   </div>
                   <div>
                     <div>
@@ -218,19 +205,19 @@ export default function HomePage() {
                   Chaque soin peeling est accompagné par une séance de LED pour améliorer la réparation cutanée.
                   Tarifs adaptés selon le protocole choisi, déterminés en consultation.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4">
                   <a
-                    href="/blog/"
+                    href="/actes/peelings-medicaux/"
                     className="btn-primary-villa justify-center sm:justify-start"
                   >
-                    Découvrir
+                    Peelings médicaux
                     <ArrowRight className="w-5 h-5" />
                   </a>
                   <a
-                    href="/actes/"
+                    href="/actes/hydrafacial/"
                     className="btn-secondary justify-center sm:justify-start"
                   >
-                    Soins visage
+                    HydraFacial
                   </a>
                 </div>
               </div>
@@ -263,13 +250,7 @@ export default function HomePage() {
               <div className="lg:order-2 space-y-6 sm:space-y-8">
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-brand-subtle to-laser-subtle rounded-2xl flex items-center justify-center hover-scale">
-                    <img loading="lazy" decoding="async"
-                      src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/laser%20(1).png"
-                      alt="Icône laser médical"
-                      className="w-6 h-6 sm:w-8 sm:h-8"
-                      width="32"
-                      height="32"
-                    />
+                    <Zap className="w-6 h-6 sm:w-8 sm:h-8 text-neutral-800" strokeWidth={1.5} aria-hidden="true" />
                   </div>
                   <div>
                     <h3 
@@ -292,19 +273,19 @@ export default function HomePage() {
                   Technologies avancées pour des résultats durables avec un minimum de séances. 
                   Devis personnalisé établi après évaluation médicale du tatouage.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4">
                   <a
-                    href="/blog/"
+                    href="/actes/detatouage/"
                     className="btn-primary-villa justify-center sm:justify-start"
                   >
-                    Découvrir
+                    Détatouage laser
                     <ArrowRight className="w-5 h-5" />
                   </a>
                   <a
-                    href="/actes/"
+                    href="/docteur-laser/"
                     className="btn-secondary justify-center sm:justify-start"
                   >
-                    Soins laser
+                    Épilation laser
                   </a>
                 </div>
               </div>
@@ -428,14 +409,7 @@ export default function HomePage() {
               <div className="space-y-6 sm:space-y-8">
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-brand-subtle to-laser-subtle rounded-2xl flex items-center justify-center hover-scale">
-                    <img
-                      src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/PRP-la-villa-esthetique-dr-baron-cehveux.png"
-                      alt="Icône PRP cheveux"
-                      className="w-6 h-6 sm:w-8 sm:h-8 object-contain"
-                      width="32"
-                      height="32"
-                      loading="lazy"
-                    />
+                    <Droplets className="w-6 h-6 sm:w-8 sm:h-8 text-neutral-800" strokeWidth={1.5} aria-hidden="true" />
                   </div>
                   <div>
                     <h3 
@@ -458,19 +432,19 @@ export default function HomePage() {
                   facteurs de croissance pour revitaliser le cuir chevelu et renforcer les follicules. 
                   Protocole personnalisé adapté à votre type d'alopécie.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4">
                   <a
-                    href="/blog/"
+                    href="/blog/prp-cheveux-toulouse-efficace-contre-chute-capillaire/"
                     className="btn-primary-villa justify-center sm:justify-start"
                   >
-                    Découvrir
+                    Comprendre le PRP
                     <ArrowRight className="w-5 h-5" />
                   </a>
                   <a
-                    href="/actes/"
+                    href="/greffe-cheveux-toulouse/"
                     className="btn-secondary justify-center sm:justify-start"
                   >
-                    Soins capillaires
+                    Greffe de cheveux
                   </a>
                 </div>
               </div>
@@ -531,6 +505,51 @@ export default function HomePage() {
               </div>
             </motion.div>
 
+            <section id="greffe-cheveux" aria-labelledby="titre-greffe"
+              className="scroll-mt-24 mt-16 sm:mt-20 lg:mt-24 grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
+              <div className="space-y-6 sm:space-y-8">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 sm:w-16 sm:h-16 shrink-0 rounded-2xl bg-gradient-to-br from-brand-subtle to-laser-subtle flex items-center justify-center">
+                    <ScanFace className="w-7 h-7 sm:w-8 sm:h-8 text-neutral-800" strokeWidth={1.5} aria-hidden="true" />
+                  </div>
+                  <h3 id="titre-greffe" className="font-outfit font-bold text-neutral-900" style={{ fontSize: 'var(--text-2xl)' }}>
+                    Greffe de cheveux à Toulouse
+                  </h3>
+                </div>
+                <p className="text-neutral-600 leading-relaxed" style={{ fontSize: 'var(--text-base)' }}>
+                  Vos tempes se dégarnissent ou votre ligne frontale recule ? À La Villa Esthétique,
+                  le Dr Nadine Baron étudie avec vous la possibilité d’une greffe FUE.
+                  Le bilan tient compte de vos cheveux, de votre visage et de l’évolution de la chute.
+                </p>
+                <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4">
+                  <a href="/greffe-cheveux-toulouse/" className="btn-primary-villa justify-center">
+                    Découvrir la greffe <ArrowRight className="w-5 h-5" aria-hidden="true" />
+                  </a>
+                  <a href="/greffe-cheveux-toulouse/#greffe-cheveux" className="btn-secondary justify-center">
+                    Voir les 10 étapes
+                  </a>
+                </div>
+              </div>
+              <figure>
+                <a href="/greffe-cheveux-toulouse/" aria-label="Découvrir la greffe de cheveux à Toulouse"
+                  className="grid grid-cols-2 gap-px bg-white rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg">
+                  {[
+                    ['face', 'Avant', 'Ligne frontale et tempes dégarnies avant la greffe simulée'],
+                    ['m12', 'Après 12 mois', 'Simulation à douze mois avec une ligne frontale plus fournie'],
+                  ].map(([key, label, alt]) => (
+                    <div className="relative aspect-[4/5]" key={key}>
+                      <Image src={hairImage(key)} alt={alt} fill unoptimized className="object-cover" />
+                      <span className="absolute inset-x-0 bottom-0 pt-10 pb-3 sm:pb-5 bg-gradient-to-t from-black/75 to-transparent text-center text-sm sm:text-base font-medium text-white">
+                        {label}
+                      </span>
+                    </div>
+                  ))}
+                </a>
+                <figcaption className="text-center text-xs text-neutral-600 mt-3">
+                  Simulation par IA · Les résultats varient selon les personnes.
+                </figcaption>
+              </figure>
+            </section>
           </div>
         </section>
 

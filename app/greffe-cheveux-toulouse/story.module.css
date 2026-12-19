@@ -54,12 +54,6 @@ body:has(.story){overflow-x:clip}
   padding:clamp(48px,8svh,108px) 22px clamp(32px,5svh,64px);
   background:linear-gradient(125deg,#f6faff,#fff 40%,#fff7fb);
 }
-.kicker{
-  font-size:clamp(13px,1.3vw,16px);
-  font-weight:550;
-  color:#724095;
-  margin-bottom:16px;
-}
 .intro h2 {
   margin:0 auto;
   color:#0e1524;
@@ -108,7 +102,6 @@ body:has(.story){overflow-x:clip}
   scroll-margin-top:var(--offset);
   background:#19161c;
 }
-.story[data-home=true] .reel{height:435svh}
 .pin{
   position:sticky;
   top:var(--offset);
@@ -270,9 +263,6 @@ body:has(.story){overflow-x:clip}
   .copy p{font-size:15px;line-height:1.45}
   .zoom,.replay{margin-top:16px;padding:9px 16px}
 }
-@media(max-width:767px){
-  .story[data-home=true]{--bottom:84px}
-}
 @media(max-width:639px){
   .story{--offset:64px}
   .intro h2{font-size:clamp(30px,8.65vw,53px)}
@@ -335,7 +325,7 @@ body:has(.story){overflow-x:clip}
   .labels span::before{width:8cqw}
 }
 @media(max-height:500px){
-  .reel,.story[data-home=true] .reel{height:auto}
+  .reel{height:auto}
   .pin{position:relative;top:0;height:560px}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -347,7 +337,7 @@ body:has(.story){overflow-x:clip}
 }
 @media(prefers-reduced-motion:reduce){.replay,.film{display:none}}
 @media(scripting:none){
-  .reel,.story[data-home=true] .reel{height:auto}
+  .reel{height:auto}
   .pin{position:relative;top:0}
   .navigation,.zoom,.enter{display:none}
 }

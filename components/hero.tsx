@@ -49,8 +49,8 @@ export function Hero({
             <div className="absolute inset-0 bg-gradient-to-r from-pink-100/40 via-purple-50/30 to-blue-100/40 rounded-3xl blur-3xl transform -rotate-1 scale-110"></div>
             <div className="absolute inset-0 bg-gradient-to-l from-amber-50/30 via-rose-50/40 to-indigo-50/30 rounded-3xl blur-2xl transform rotate-1 scale-105"></div>
             
-            <a href="#greffe-cheveux" className="relative inline-flex items-center gap-2 mb-5 rounded-full bg-white/80 border border-white px-4 py-2 text-sm font-medium text-purple-700 shadow-sm hover:bg-white">
-              <Sparkles size={16} aria-hidden="true" /> Nouveau · Greffe de cheveux <span aria-hidden="true">↓</span>
+            <a href="/greffe-cheveux-toulouse/" className="relative inline-flex items-center gap-2 mb-5 rounded-full bg-white/80 border border-white px-4 py-2 text-sm font-medium text-purple-700 shadow-sm hover:bg-white">
+              <Sparkles size={16} aria-hidden="true" /> Nouveau · Greffe de cheveux <span aria-hidden="true">→</span>
             </a>
             <h1 className="relative font-outfit font-light tracking-tight leading-tight text-center" style={{fontSize: 'clamp(1.8rem, 6vw, 3.5rem)'}}>
               {/* Première ligne */}

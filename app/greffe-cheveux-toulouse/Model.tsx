@@ -24,7 +24,7 @@ const last=stages.length-1
 const implantation=shots.findIndex(shot=>shot.id==='implantation')
 const regrowth=shots.findIndex(shot=>shot.id==='repousse')
 
-export default function Model({home=false}:{home?:boolean}) {
+export default function Model() {
   const section=useRef<HTMLDivElement>(null)
   const canvas=useRef<HTMLCanvasElement>(null)
   const video=useRef<HTMLVideoElement>(null)
@@ -146,11 +146,9 @@ export default function Model({home=false}:{home?:boolean}) {
     refresh.current()
   }
 
-  const nextSection=home?'#soins':'#suites'
   const number=String(active+1).padStart(2,'0')
-  return <section id="greffe-cheveux" className={s.story} data-home={home} aria-labelledby="titre-parcours">
+  return <section id="greffe-cheveux" className={s.story} aria-labelledby="titre-parcours">
     <div className={s.intro}>
-      {home && <div className={s.kicker}>Nouveau à La Villa Esthétique · Toulouse</div>}
       <h2 id="titre-parcours">La greffe de cheveux <span>en 10 étapes</span></h2>
       <p>Que se passe-t-il sous la peau après une greffe ? Suivez le parcours d’un greffon et l’évolution de la ligne frontale au fil des douze premiers mois.</p>
       <a href="#parcours-greffe" className={s.enter} aria-label="Découvrir les dix étapes de la greffe">
@@ -171,7 +169,7 @@ export default function Model({home=false}:{home?:boolean}) {
             </div>}
           </div>
 
-          <a href={nextSection} className={s.skip} aria-label="Passer l’animation">
+          <a href="#suites" className={s.skip} aria-label="Passer l’animation">
             <span>Passer l’animation</span><ArrowDown size={16} aria-hidden="true"/>
           </a>
           <div className={s.caption}>
@@ -209,15 +207,15 @@ export default function Model({home=false}:{home?:boolean}) {
         </div>
       </div>
     </div>
-    {!home && <details className={s.transcript}>
+    <details className={s.transcript}>
       <summary>Lire les 10 étapes de la greffe et de la repousse</summary>
       <ol>{stages.map(([,moment,heading,copy]) => <li key={moment}>
         <strong>{moment} · {heading}</strong><p>{copy}</p>
       </li>)}</ol>
-    </details>}
+    </details>
     <div className={s.links}>
-      <a className="btn-primary-villa" href={home?'/greffe-cheveux-toulouse/':'#consultation'}>{home?'Découvrir la greffe':'Prendre rendez-vous'} <ArrowRight size={16}/></a>
-      <a href={nextSection}>{home?'Autres soins':'Suites et risques'} <ArrowDown size={16}/></a>
+      <a className="btn-primary-villa" href="#consultation">Prendre rendez-vous <ArrowRight size={16}/></a>
+      <a href="#suites">Suites et risques <ArrowDown size={16}/></a>
     </div>
   </section>
 }
