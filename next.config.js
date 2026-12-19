@@ -43,22 +43,11 @@ const nextConfig = {
     serverComponentsExternalPackages: ['@supabase/supabase-js'],
   },
 
-  // Redirections — supprime les ?category= du blog (inutiles pour le SEO)
   async redirects() {
     return [
-      {
-        source: '/blog',
-        has: [{ type: 'query', key: 'category' }],
-        destination: '/blog/',
-        permanent: true,
-      },
-      {
-        source: '/blog/',
-        has: [{ type: 'query', key: 'category' }],
-        destination: '/blog/',
-        permanent: true,
-      },
-    ];
+      { source: '/actes/injections-anti-age/', destination: '/actes/injection-acide-hyaluronique/', permanent: true },
+      { source: '/actes/epilation-laser-clarity/', destination: '/actes/epilation-clarity-2/', permanent: true },
+    ]
   },
 
   // Headers de sécurité et performance
@@ -67,6 +56,7 @@ const nextConfig = {
       {
         source: '/(.*)',
         headers: [
+          ...(process.env.LVE_PREVIEW === '1' ? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] : []),
           {
             key: 'X-Frame-Options',
             value: 'DENY',
@@ -81,7 +71,11 @@ const nextConfig = {
           },
         ],
       },
-      // Cache optimisé pour les images Supabase
+      {
+        source: '/:section(soins|greffe)/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }],
+      },
+      // Images locales
       {
         source: '/images/(.*)',
         headers: [

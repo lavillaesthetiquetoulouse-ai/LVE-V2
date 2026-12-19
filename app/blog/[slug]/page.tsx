@@ -1,7 +1,8 @@
+import { cache } from 'react'
 import { getBlogPostBySlug, getBlogPosts, BlogPost } from '@/lib/supabase'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, Calendar, Clock, User } from 'lucide-react'
+import { ArrowRight, Calendar, Clock, User } from 'lucide-react'
 import { notFound } from 'next/navigation'
 import { Metadata } from 'next'
 import ShareButtons from './share-buttons'
@@ -9,10 +10,12 @@ import ShareButtons from './share-buttons'
 // ISR : revalidation toutes les heures (réduit l'egress Supabase)
 export const revalidate = 3600;
 
+const getArticle = cache(getBlogPostBySlug)
+
 // Générer les métadonnées dynamiques pour chaque article
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
   try {
-    const post = await getBlogPostBySlug(params.slug)
+    const post = await getArticle(params.slug)
 
     if (!post) {
       return {
@@ -34,12 +37,13 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
         publishedTime: post.published_at,
         modifiedTime: post.updated_at,
         authors: [post.author],
-        url: `${baseUrl}/blog/${post.slug}/`,
+        locale: 'fr_FR',
+        section: post.category,
+        url: `${baseUrl}/blog/${encodeURIComponent(post.slug)}/`,
         images: post.image_url ? [
           {
             url: post.image_url,
-            width: 1200,
-            height: 630,
+
             alt: post.title,
           }
         ] : [],
@@ -52,13 +56,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
         images: post.image_url ? [post.image_url] : [],
       },
       alternates: {
-        canonical: `${baseUrl}/blog/${post.slug}/`,
-      },
-      other: {
-        'article:author': post.author,
-        'article:published_time': post.published_at,
-        'article:modified_time': post.updated_at,
-        'article:section': post.category,
+        canonical: `${baseUrl}/blog/${encodeURIComponent(post.slug)}/`,
       },
     }
   } catch (error) {
@@ -85,18 +83,10 @@ function BlogPostContent({ post, relatedPosts }: { post: BlogPost; relatedPosts:
   })
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white">
+    <main id="main-content" className="min-h-screen bg-gradient-to-br from-gray-50 to-white">
       {/* Header */}
       <div className="bg-white border-b">
         <div className="max-w-4xl mx-auto px-4 py-6">
-          <Link
-            href="/blog"
-            className="inline-flex items-center text-rose-600 hover:text-rose-700 transition-colors mb-6"
-          >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Retour au blog
-          </Link>
-
           <div className="mb-6">
             <div className="inline-block px-3 py-1 bg-rose-100 text-rose-800 rounded-full text-sm font-medium mb-4">
               {post.category}
@@ -113,7 +103,7 @@ function BlogPostContent({ post, relatedPosts }: { post: BlogPost; relatedPosts:
           <div className="flex flex-wrap items-center gap-6 text-gray-500 border-b pb-6">
             <div className="flex items-center">
               <User className="w-4 h-4 mr-2" />
-              <span className="font-medium">{post.author}</span>
+              {post.author === 'Dr Nadine Baron' ? <a className="font-medium underline" href="/a-propos/">{post.author}</a> : <span>{post.author}</span>}
             </div>
             <div className="flex items-center">
               <Calendar className="w-4 h-4 mr-2" />
@@ -136,6 +126,7 @@ function BlogPostContent({ post, relatedPosts }: { post: BlogPost; relatedPosts:
               alt={post.title}
               fill
               className="object-cover"
+              sizes="(max-width: 896px) 100vw, 864px"
               priority
             />
           </div>
@@ -175,7 +166,7 @@ function BlogPostContent({ post, relatedPosts }: { post: BlogPost; relatedPosts:
                 Prendre RDV sur Doctolib
               </Link>
               <Link
-                href="/contact"
+                href="/contact/"
                 className="inline-flex items-center justify-center px-8 py-3 border-2 border-rose-600 text-rose-600 font-semibold rounded-xl hover:bg-rose-600 hover:text-white transition-all duration-300"
               >
                 Nous contacter
@@ -196,7 +187,7 @@ function BlogPostContent({ post, relatedPosts }: { post: BlogPost; relatedPosts:
               {relatedPosts.map((relatedPost) => (
                 <Link
                   key={relatedPost.id}
-                  href={`/blog/${relatedPost.slug}/`}
+                  href={`/blog/${encodeURIComponent(relatedPost.slug)}/`}
                   className="card group hover:shadow-xl transition-all duration-500"
                 >
                   <div className="aspect-[16/10] bg-gradient-to-br from-brand-subtle/20 to-laser-subtle/20 rounded-xl overflow-hidden mb-6">
@@ -249,7 +240,7 @@ function BlogPostContent({ post, relatedPosts }: { post: BlogPost; relatedPosts:
             "author": {
               "@type": "Person",
               "name": post.author,
-              "url": "https://lavillaesthetique-toulouse.com/docteur-laser"
+              "url": post.author === 'Dr Nadine Baron' ? 'https://lavillaesthetique-toulouse.com/a-propos/' : undefined
             },
             "publisher": {
               "@type": "Organization",
@@ -263,19 +254,19 @@ function BlogPostContent({ post, relatedPosts }: { post: BlogPost; relatedPosts:
             "dateModified": post.updated_at,
             "mainEntityOfPage": {
               "@type": "WebPage",
-              "@id": `https://lavillaesthetique-toulouse.com/blog/${post.slug}/`
+              "@id": `https://lavillaesthetique-toulouse.com/blog/${encodeURIComponent(post.slug)}/`
             }
-          })
+          }).replace(/</g, '\\u003c')
         }}
       />
-    </div>
+    </main>
   )
 }
 
 // Pas de génération statique - tout est dynamique pour une synchronisation instantanée
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
-  const post = await getBlogPostBySlug(params.slug)
+  const post = await getArticle(params.slug)
 
   if (!post) {
     notFound()
@@ -285,7 +276,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const allPosts = await getBlogPosts()
 
   let relatedPosts = allPosts
-    .filter(p => p.slug !== params.slug && p.category === post.category)
+    .filter(p => p.slug !== post.slug && p.category === post.category)
     .sort((a, b) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime())
     .slice(0, 3)
 
@@ -293,7 +284,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   if (relatedPosts.length < 3) {
     const remainingCount = 3 - relatedPosts.length
     const otherPosts = allPosts
-      .filter(p => p.slug !== params.slug && p.category !== post.category) // Éviter doublons
+      .filter(p => p.slug !== post.slug && p.category !== post.category) // Éviter doublons
       .sort((a, b) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime())
       .slice(0, remainingCount)
 

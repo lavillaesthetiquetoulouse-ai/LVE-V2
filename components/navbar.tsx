@@ -30,6 +30,7 @@ const soinsItems = [
   { href: '/actes/cryolipolyse/', label: 'Cryolipolyse', category: 'Appareils' },
   { href: '/actes/cristal-fit/', label: 'Cristal Fit', category: 'Appareils' },
   // Soins & Peelings
+  { href: '/greffe-cheveux-toulouse/', label: 'Greffe de cheveux', category: 'Soins & Peelings' },
   { href: '/actes/peelings-medicaux/', label: 'Peelings Médicaux', category: 'Soins & Peelings' },
   { href: '/actes/echographie/', label: 'Échographie Esthétique', category: 'Soins & Peelings' },
 ];
@@ -37,7 +38,8 @@ const soinsItems = [
 const navItems = [
   { href: '/', label: 'Accueil' },
   { href: '/actes/', label: 'Soins', hasDropdown: true },
-  { href: '/docteur-laser/', label: 'Laser pas cher', isNew: true },
+  { href: '/greffe-cheveux-toulouse/', label: 'Greffe de cheveux', isNew: true },
+  { href: '/docteur-laser/', label: 'Laser pas cher' },
   { href: '/la-villa-esthetique/', label: 'La Villa' },
   { href: '/blog/', label: 'Blog' },
   { href: '/a-propos/', label: 'À propos' },
@@ -154,7 +156,7 @@ export function Navbar() {
   return (
     <>
       <nav className="fixed top-0 w-full bg-white/95 backdrop-blur-xl border-b border-neutral-200/30 z-50">
-        <div className="container">
+        <div className="mx-auto max-w-[1480px] px-4 xl:px-6">
           <div className="flex items-center justify-between h-16 sm:h-20">
             {/* Logo - Responsive */}
             <Link
@@ -162,7 +164,7 @@ export function Navbar() {
               className="flex items-center gap-2 sm:gap-3 font-bold text-base sm:text-lg text-neutral-900 hover:scale-105 transition-all duration-300"
             >
               <OptimizedImage
-                src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/Logo%20du%20cab/Favicon/favicon-32.png"
+                src="/favicon/favicon-32.png"
                 alt="Logo La Villa Esthétique"
                 width={32}
                 height={32}
@@ -175,13 +177,13 @@ export function Navbar() {
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center space-x-1">
+            <div className="hidden xl:flex items-center whitespace-nowrap">
               {navItems.map((item) => (
                 <div key={item.href} className="relative" ref={item.hasDropdown ? soinsRef : undefined}>
                   {item.hasDropdown ? (
                     <button
                       onClick={() => setSoinsOpen((v) => !v)}
-                      className={`flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
+                      className={`flex items-center gap-1 px-2 2xl:px-3 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
                         pathname.startsWith('/actes')
                           ? 'text-neutral-900 bg-neutral-100/50'
                           : 'text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100/30'
@@ -193,7 +195,7 @@ export function Navbar() {
                   ) : (
                     <Link
                       href={item.href}
-                      className={`px-3 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${item.isNew
+                      className={`px-2 2xl:px-3 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${item.isNew
                           ? 'bg-gradient-to-r from-neutral-100 to-neutral-200 text-neutral-900 font-semibold border border-neutral-300 hover:from-neutral-200 hover:to-neutral-300 hover:border-neutral-400 hover:scale-105 shadow-sm hover:shadow-md'
                           : pathname === item.href
                             ? 'text-neutral-900 bg-neutral-100/50'
@@ -204,8 +206,8 @@ export function Navbar() {
                     </Link>
                   )}
                   {item.isNew && (
-                    <div className="absolute -top-4 -right-2 bg-red-500 text-white text-xs font-bold px-1.5 py-0.5 rounded-full shadow-lg animate-pulse">
-                      NEW
+                    <div className="absolute -top-4 -right-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-[10px] font-medium px-2 py-0.5 rounded-full">
+                      Nouveau
                     </div>
                   )}
 
@@ -269,7 +271,7 @@ export function Navbar() {
             </div>
 
             {/* Desktop CTA */}
-            <div className="hidden lg:flex">
+            <div className="hidden xl:flex">
               <a
                 href="https://www.doctolib.fr/medecine-morphologique-et-anti-age/toulouse/nadine-baron"
                 target="_blank"
@@ -292,7 +294,7 @@ export function Navbar() {
             </div>
 
             {/* Mobile Burger */}
-            <div className="flex items-center lg:hidden">
+            <div className="flex items-center xl:hidden">
               <BurgerMenu isOpen={isOpen} onClick={() => setIsOpen(!isOpen)} />
             </div>
           </div>
@@ -307,7 +309,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="fixed top-16 left-0 right-0 bottom-0 bg-white z-40 lg:hidden overflow-y-auto"
+            className="fixed top-16 sm:top-20 left-0 right-0 bottom-0 bg-white z-40 xl:hidden overflow-y-auto"
             style={{ paddingBottom: 'env(safe-area-inset-bottom, 24px)' }}
           >
             <ul className="px-6 pt-4 pb-10">

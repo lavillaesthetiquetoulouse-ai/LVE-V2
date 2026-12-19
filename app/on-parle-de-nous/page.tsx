@@ -1,15 +1,14 @@
-import { Metadata } from 'next';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
-import { Breadcrumbs } from '@/components/breadcrumbs';
 import { GoogleReviews } from '@/components/google-reviews';
 import { ExternalLink, Award, Newspaper, Mic, Users } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'On parle de nous | Villa Esthétique & Laser pas cher Toulouse',
-  description: 'Découvrez ce que les médias et nos patients disent de Villa Esthétique et du Dr Nadine Baron. Témoignages, articles de presse et reconnaissance professionnelle.',
-  keywords: 'Villa Esthétique, Dr Nadine Baron, témoignages, avis patients, presse, médias, reconnaissance',
-};
+import { pageMetadata } from '@/lib/seo'
+
+export const metadata = pageMetadata('/on-parle-de-nous/',
+  'Le Dr Nadine Baron dans la presse | La Villa Esthétique',
+  'Retrouvez les articles, interviews et publications sur le Dr Nadine Baron et la médecine esthétique à La Villa Esthétique à Toulouse.')
+
 
 
 const mediaAppearances = [
@@ -180,13 +179,6 @@ export default function OnParleDeNousPage() {
               about: {
                 '@type': 'MedicalBusiness',
                 name: 'Villa Esthétique',
-                aggregateRating: {
-                  '@type': 'AggregateRating',
-                  ratingValue: '4.6',
-                  reviewCount: '190',
-                  bestRating: '5',
-                  worstRating: '1',
-                },
               },
             }),
           }}
@@ -195,11 +187,7 @@ export default function OnParleDeNousPage() {
 
       <Navbar />
 
-      <main className="pt-16">
-        <div className="container">
-          <Breadcrumbs items={[{ label: 'On parle de nous' }]} />
-        </div>
-
+      <main id="main-content" className="pt-16 sm:pt-20">
         {/* Hero */}
         <section className="py-12 bg-gradient-to-br from-neutral-50 to-brand-subtle">
           <div className="container">

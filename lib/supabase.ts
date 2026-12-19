@@ -75,110 +75,32 @@ export interface BlogPost {
   updated_at: string
 }
 
-// Fonction pour optimiser l'URL d'image (garde l'URL originale)
-function optimizeImageUrl(imageUrl?: string): string | undefined {
-  if (!imageUrl) return imageUrl
-
-  // Retourne l'URL originale sans modification pour éviter les erreurs de chargement
-  return imageUrl
-}
-
-// Fonction pour récupérer tous les articles
-export async function getBlogPosts(category?: string) {
-  let query = supabase
-    .from('blog_posts')
-    .select('*')
+// The archive, recommendations and RSS need summaries only.
+export async function getBlogPosts(category?: string): Promise<BlogPost[]> {
+  let query = supabase.from('blog_posts')
+    .select('id,title,slug,excerpt,image_url,category,author,published_at,read_time,featured,created_at,updated_at')
     .eq('published', true)
     .order('published_at', { ascending: false })
-
-  if (category && category !== 'Tous les articles') {
-    query = query.eq('category', category)
-  }
-
+  if (category && category !== 'Tous les articles') query = query.eq('category', category)
   const { data, error } = await query
-
-  if (error) {
-    console.error('Error fetching blog posts:', error)
-    return []
-  }
-
-  // Optimiser les URLs d'images pour utiliser WebP
-  const optimizedData = data?.map(post => ({
-    ...post,
-    image_url: optimizeImageUrl(post.image_url)
-  }))
-
-  return optimizedData || []
+  if (error) throw new Error('Lecture de la liste des articles impossible')
+  return data
 }
 
-// Fonction pour récupérer un article par slug
-export async function getBlogPostBySlug(slug: string) {
-  console.log('🔍 Searching for blog post with slug:', slug)
-
-  // Récupérer tous les articles publiés
-  const { data: allPosts, error: allError } = await supabase
-    .from('blog_posts')
-    .select('*')
-    .eq('published', true)
-    .order('published_at', { ascending: false })
-
-  console.log('📊 ALL published posts:', allPosts?.length)
-  console.log('🔗 Available slugs in DB:', allPosts?.map(p => p.slug))
-
-  if (!allPosts) {
-    console.log('❌ No posts retrieved')
+export async function getBlogPostBySlug(slug: string): Promise<BlogPost | null> {
+  // Some older links contain a space (encoded as %20 by Next 13).
+  try {
+    slug = decodeURIComponent(slug)
+  } catch {
     return null
   }
-
-  // Test 1: Correspondance exacte
-  const exactMatch = allPosts.find(post => post.slug === slug)
-  if (exactMatch) {
-    console.log('✅ Found exact match')
-    return {
-      ...exactMatch,
-      image_url: optimizeImageUrl(exactMatch.image_url)
-    }
-  }
-
-  // Test 2: Décodage URL simple
-  const decodedSlug = decodeURIComponent(slug)
-  console.log('🔄 Trying decoded slug:', decodedSlug)
-  const decodedMatch = allPosts.find(post => post.slug === decodedSlug)
-  if (decodedMatch) {
-    console.log('✅ Found decoded match')
-    return {
-      ...decodedMatch,
-      image_url: optimizeImageUrl(decodedMatch.image_url)
-    }
-  }
-
-  // Test 3: Recherche flexible - normaliser les deux côtés
-  const normalizedSlug = slug.replace(/%20/g, ' ').replace(/%3F/g, '?').replace(/%C3%A9/g, 'é').replace(/%E2%80%99/g, "'")
-  console.log('🔧 Trying normalized slug:', normalizedSlug)
-  const normalizedMatch = allPosts.find(post => post.slug === normalizedSlug)
-  if (normalizedMatch) {
-    console.log('✅ Found normalized match')
-    return {
-      ...normalizedMatch,
-      image_url: optimizeImageUrl(normalizedMatch.image_url)
-    }
-  }
-
-  // Test 4: Recherche par titre (fallback)
-  const titleMatch = allPosts.find(post =>
-    post.title.toLowerCase().includes(decodedSlug.toLowerCase()) ||
-    decodedSlug.toLowerCase().includes(post.title.toLowerCase())
-  )
-  if (titleMatch) {
-    console.log('✅ Found title match')
-    return {
-      ...titleMatch,
-      image_url: optimizeImageUrl(titleMatch.image_url)
-    }
-  }
-
-  console.log('❌ No article found with any method')
-  return null
+  const { data, error } = await supabase.from('blog_posts')
+    .select('*')
+    .eq('published', true)
+    .eq('slug', slug)
+    .maybeSingle()
+  if (error) throw new Error('Lecture de l’article impossible')
+  return data
 }
 
 // Fonction pour récupérer les catégories

@@ -1,6 +1,5 @@
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
-import { Breadcrumbs } from '@/components/breadcrumbs';
 import { Metadata } from 'next';
 import { Accessibility, Monitor, Smartphone, Eye, Ear, Hand, Check, X } from 'lucide-react';
 
@@ -18,11 +17,7 @@ export default function AccessibilitePage() {
     <>
       <Navbar />
 
-      <main className="pt-16">
-        <div className="container">
-          <Breadcrumbs items={[{ label: 'Accessibilité' }]} />
-        </div>
-
+      <main id="main-content" className="pt-16 sm:pt-20">
         <section className="py-12 bg-gradient-to-br from-neutral-50 to-white">
           <div className="container">
             <div className="max-w-4xl mx-auto">

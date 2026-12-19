@@ -1,88 +1,13 @@
 'use client';
 
+import Model from './greffe-cheveux-toulouse/Model';
 import { Hero } from '@/components/hero';
-import { ActeCard } from '@/components/acte-card';
 import { Testimonials } from '@/components/testimonials';
 import { FAQ } from '@/components/faq';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { Calendar, ArrowRight, Zap, Droplets, Sparkles, Heart, Shield, Star } from 'lucide-react';
 import { motion } from 'framer-motion';
-
-const featuredActes = [
-  {
-    title: 'Injections Esthétiques',
-    description: 'Injection des rides du front, acide hyaluronique, polynucléotides et exosomes pour un rajeunissement naturel.',
-    duration: '30-45 min',
-    priceFrom: 'Sur consultation',
-    rating: 5,
-    href: '/actes/injections-anti-age',
-    icon: <Droplets className="w-6 h-6" />,
-  },
-  {
-    title: 'Morpheus 8 Visage & Body',
-    description: 'Technologie révolutionnaire de microneedling RF pour raffermir et retendre la peau.',
-    duration: '60-90 min',
-    priceFrom: 'Sur consultation',
-    rating: 5,
-    href: '/actes/morpheus-8',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Morpheus8%20machine-dr-baron-la-villa-esthetique.png" alt="Morpheus 8" className="w-6 h-6" />,
-  },
-  {
-    title: 'HydraFacial',
-    description: 'Soin révolutionnaire combinant nettoyage, exfoliation et hydratation profonde.',
-    duration: '60 min',
-    priceFrom: 'Sur consultation',
-    rating: 5,
-    href: '/actes/hydrafacial',
-    icon: <Heart className="w-6 h-6" />,
-  },
-  {
-    title: 'Épilation Laser Clarity 2',
-    description: 'Épilation définitive avec le laser Clarity 2, technologie de pointe pour tous phototypes.',
-    duration: '15-60 min',
-    priceFrom: 'Sur consultation',
-    rating: 5,
-    href: '/actes/epilation-laser-clarity',
-    icon: <Zap className="w-6 h-6" />,
-  },
-  {
-    title: 'Cryolipolyse',
-    description: 'Destruction des cellules graisseuses par le froid pour sculpter la silhouette.',
-    duration: '60-90 min',
-    priceFrom: 'Sur consultation',
-    rating: 5,
-    href: '/actes/cryolipolyse',
-    icon: <Shield className="w-6 h-6" />,
-  },
-  {
-    title: 'Lumière Pulsée LUMECCA',
-    description: 'Traitement des taches pigmentaires et lésions vasculaires par IPL dernière génération.',
-    duration: '30-45 min',
-    priceFrom: 'Sur consultation',
-    rating: 5,
-    href: '/actes/lumiere-pulsee-lumecca',
-    icon: <Star className="w-6 h-6" />,
-  },
-  {
-    title: 'Laser CO2 DEKA',
-    description: 'Resurfaçage cutané et traitement des cicatrices par laser CO2 fractionné.',
-    duration: '45-60 min',
-    priceFrom: 'Sur consultation',
-    rating: 5,
-    href: '/actes/laser-co2-deka',
-    icon: <Star className="w-6 h-6" />,
-  },
-  {
-    title: 'Cristal Fit',
-    description: 'Remodelage corporel par ondes électromagnétiques pour tonifier et sculpter.',
-    duration: '30 min',
-    priceFrom: 'Sur consultation',
-    rating: 5,
-    href: '/actes/cristal-fit',
-    icon: <Star className="w-6 h-6" />,
-  },
-];
 
 const testimonials = [
   {
@@ -131,92 +56,27 @@ export default function HomePage() {
   return (
     <>
       
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'MedicalWebPage',
-            name: 'La Villa Esthétique - Dr Nadine Baron, Médecin Esthétique Toulouse',
-            description: 'Cabinet de médecine esthétique à Toulouse, quartier Lardenne. Épilation laser, injections anti-âge, peelings médicaux.',
-            url: 'https://lavillaesthetique-toulouse.com/',
-            mainEntity: {
-              '@type': 'MedicalClinic',
-              name: 'La Villa Esthétique',
-              description: 'Cabinet de médecine esthétique à Toulouse dirigé par le Dr Nadine Baron',
-              address: {
-                '@type': 'PostalAddress',
-                streetAddress: '286 Avenue de Lardenne',
-                addressLocality: 'Toulouse',
-                postalCode: '31100',
-                addressCountry: 'FR',
-              },
-              telephone: '+33562140410',
-              email: 'dr.baron.nadine@gmail.com',
-              url: 'https://lavillaesthetique-toulouse.com/',
-              priceRange: '€€',
-              paymentAccepted: 'Cash, Credit Card',
-              currenciesAccepted: 'EUR',
-              openingHours: ['Mo-Fr 08:00-19:00'],
-              medicalSpecialty: 'Dermatology',
-              physician: {
-                '@type': 'Physician',
-                name: 'Dr Nadine Baron',
-                medicalSpecialty: 'Aesthetic Medicine',
-              },
-            },
-          }),
-        }}
-      />
-
-      {/* Schema VideoObject pour référencement de la vidéo YouTube */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'VideoObject',
-            name: 'Présentation La Villa Esthétique - Cabinet de Médecine Esthétique Toulouse',
-            description: 'Découvrez La Villa Esthétique, cabinet de médecine esthétique du Dr Nadine Baron à Toulouse. Épilation laser définitive, injections anti-âge, soins du visage et technologies laser de pointe dans un environnement médical moderne et sécurisé.',
-            thumbnailUrl: [
-              'https://img.youtube.com/vi/f7sHblqQ-W8/maxresdefault.jpg',
-              'https://img.youtube.com/vi/f7sHblqQ-W8/hqdefault.jpg'
-            ],
-            uploadDate: '2024-01-15T08:00:00+01:00',
-            duration: 'PT2M30S',
-            contentUrl: 'https://www.youtube.com/watch?v=f7sHblqQ-W8',
-            embedUrl: 'https://www.youtube.com/embed/f7sHblqQ-W8',
-            publisher: {
-              '@type': 'Organization',
-              name: 'La Villa Esthétique',
-              logo: {
-                '@type': 'ImageObject',
-                url: 'https://lavillaesthetique-toulouse.com/logo.png'
-              }
-            },
-            author: {
-              '@type': 'Person',
-              name: 'Dr Nadine Baron',
-              jobTitle: 'Médecin Esthétique'
-            }
-          }),
-        }}
-      />
-      
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'MedicalWebPage',
+        name: 'Médecine esthétique à Toulouse', url: 'https://lavillaesthetique-toulouse.com/',
+        mainEntity: { '@id': 'https://lavillaesthetique-toulouse.com/#organization' }
+      }) }} />
       <Navbar />
       
-      <main>
+      <main id="main-content">
         <Hero 
           title="Médecine esthétique & régénérative – l'innovation au service de votre beauté naturelle."
           subtitle=""
           description="Un regard médical sur votre beauté. Le Dr Nadine Baron vous accompagne pour révéler le meilleur de vous-même. La Villa Esthétique : le naturel en priorité."
           showSecondaryButton={true}
           secondaryButtonText="Découvrir l'expérience"
-          secondaryButtonHref="/actes"
+          secondaryButtonHref="/actes/"
         />
         
+        <Model home />
+
         {/* Featured Services */}
-        <section className="py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-white to-neutral-50/50">
+        <section id="soins" className="scroll-mt-20 py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-white to-neutral-50/50">
           <div className="container">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -235,7 +95,7 @@ export default function HomePage() {
                 className="text-neutral-600 max-w-3xl mx-auto font-light leading-relaxed"
                 style={{ fontSize: 'var(--text-lg)' }}
               >
-                Chaque traitement pensé  est une œuvre d'art pour des résultats naturels et une expérience exceptionnelle.
+                Visage, peau ou cheveux, découvrez les soins proposés au cabinet de Toulouse Lardenne.
               </p>
             </motion.div>
 
@@ -251,7 +111,7 @@ export default function HomePage() {
               <div className="lg:order-2 space-y-6 sm:space-y-8">
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-neutral-100 to-neutral-200 rounded-2xl flex items-center justify-center hover-scale">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/traitement-facial.png"
                       alt="Icône traitement facial"
                       className="w-6 h-6 sm:w-8 sm:h-8"
@@ -282,14 +142,14 @@ export default function HomePage() {
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                   <a
-                    href="/blog"
+                    href="/blog/"
                     className="btn-primary-villa justify-center sm:justify-start"
                   >
                     Découvrir
                     <ArrowRight className="w-5 h-5" />
                   </a>
                   <a
-                    href="/actes"
+                    href="/actes/"
                     className="btn-secondary justify-center sm:justify-start"
                   >
                     Soins injections
@@ -325,7 +185,7 @@ export default function HomePage() {
               <div className="space-y-6 sm:space-y-8">
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-brand-subtle to-laser-subtle rounded-2xl flex items-center justify-center hover-scale">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Morpheus8%20machine-dr-baron-la-villa-esthetique.png"
                       alt="Icône Morpheus8"
                       className="w-6 h-6 sm:w-8 sm:h-8"
@@ -360,14 +220,14 @@ export default function HomePage() {
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                   <a
-                    href="/blog"
+                    href="/blog/"
                     className="btn-primary-villa justify-center sm:justify-start"
                   >
                     Découvrir
                     <ArrowRight className="w-5 h-5" />
                   </a>
                   <a
-                    href="/actes"
+                    href="/actes/"
                     className="btn-secondary justify-center sm:justify-start"
                   >
                     Soins visage
@@ -403,7 +263,7 @@ export default function HomePage() {
               <div className="lg:order-2 space-y-6 sm:space-y-8">
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-brand-subtle to-laser-subtle rounded-2xl flex items-center justify-center hover-scale">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/laser%20(1).png"
                       alt="Icône laser médical"
                       className="w-6 h-6 sm:w-8 sm:h-8"
@@ -434,14 +294,14 @@ export default function HomePage() {
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                   <a
-                    href="/blog"
+                    href="/blog/"
                     className="btn-primary-villa justify-center sm:justify-start"
                   >
                     Découvrir
                     <ArrowRight className="w-5 h-5" />
                   </a>
                   <a
-                    href="/actes"
+                    href="/actes/"
                     className="btn-secondary justify-center sm:justify-start"
                   >
                     Soins laser
@@ -456,9 +316,9 @@ export default function HomePage() {
                       animation: 'carousel-slide 20s infinite linear'
                     }}>
                       <div className="carousel-slide flex-shrink-0 w-full h-full">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/Le%20cabinet/SALLE%20CLARITY%202%20DR%20LASER.webp"
-                          alt="Salle Clarity 2 Laser pas cher"
+                          alt="Salle d’épilation laser Clarity II"
                           className="w-full h-full object-cover"
                         />
                       </div>
@@ -481,7 +341,7 @@ export default function HomePage() {
                       <div className="carousel-slide flex-shrink-0 w-full h-full">
                         <img
                           src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/Le%20cabinet/cristal%20fit%202.webp"
-                          alt="Salle Cristal Fit 2"
+                          alt="Table et équipement de la salle Cristal Fit"
                           className="w-full h-full object-cover"
                           loading="lazy"
                         />
@@ -489,7 +349,7 @@ export default function HomePage() {
                       <div className="carousel-slide flex-shrink-0 w-full h-full">
                         <img
                           src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/Le%20cabinet/SALLE%20DETATOUAGE%20DOCTEUR%20LASER.webp"
-                          alt="Salle Détatouage Laser pas cher"
+                          alt="Salle de détatouage au laser à Toulouse Lardenne"
                           className="w-full h-full object-cover"
                           loading="lazy"
                         />
@@ -600,14 +460,14 @@ export default function HomePage() {
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                   <a
-                    href="/blog"
+                    href="/blog/"
                     className="btn-primary-villa justify-center sm:justify-start"
                   >
                     Découvrir
                     <ArrowRight className="w-5 h-5" />
                   </a>
                   <a
-                    href="/actes"
+                    href="/actes/"
                     className="btn-secondary justify-center sm:justify-start"
                   >
                     Soins capillaires
@@ -716,7 +576,7 @@ export default function HomePage() {
                   </div>
                 </div>
                 <a
-                  href="/a-propos"
+                  href="/a-propos/"
                   className="btn-secondary"
                 >
                   À propos du Dr Baron
@@ -741,7 +601,7 @@ export default function HomePage() {
                   <div className="space-y-4">
                     <div className="flex items-start gap-4">
                       <div className="w-12 h-12 flex-shrink-0">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/A-lecoute-des-patients-dr-baron-la-villa-esthetique-toulouse-lardenne.png"
                           alt="À l'écoute des patients"
                           className="w-full h-full object-contain rounded-lg"
@@ -761,7 +621,7 @@ export default function HomePage() {
                     </div>
                     <div className="flex items-start gap-4">
                       <div className="w-12 h-12 flex-shrink-0">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/sur-mesure-dr-baron-la-villa-esthetique-toulouse-lardenne.png"
                           alt="Sur mesure"
                           className="w-full h-full object-contain rounded-lg"
@@ -781,7 +641,7 @@ export default function HomePage() {
                     </div>
                     <div className="flex items-start gap-4">
                       <div className="w-12 h-12 flex-shrink-0">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/innovations-dr-baron-la-villa-esthetique-toulouse-lardenne.png"
                           alt="Innovation"
                           className="w-full h-full object-contain rounded-lg"
@@ -854,7 +714,7 @@ export default function HomePage() {
                   <ArrowRight className="w-5 h-5" />
                 </a>
                 <a
-                  href="/contact"
+                  href="/contact/"
                   className="btn-secondary w-full sm:w-auto justify-center"
                 >
                   Nous contacter

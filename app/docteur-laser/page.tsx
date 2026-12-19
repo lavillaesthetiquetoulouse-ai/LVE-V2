@@ -1,4 +1,3 @@
-import { Metadata } from 'next';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { Hero } from '@/components/hero';
@@ -6,11 +5,12 @@ import { ActeCard } from '@/components/acte-card';
 import { FAQ } from '@/components/faq';
 import { Calendar, ArrowRight, Zap, Target, Shield, Clock, Users, Star } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'Épilation Laser Toulouse Pas Cher | Médecin Laseriste ⭐ 4.9/5 | Dr Baron',
-  description: 'Épilation laser définitive à Toulouse par médecin laseriste. Laser Clarity 2 tous phototypes. Dès 80€ · Détatouage · Laser couperose · Laser CO2. ⭐ 4.9/5 · Blagnac · Tournefeuille · RDV Doctolib 24h/24.',
-  keywords: 'épilation laser toulouse, laser pas cher toulouse, médecin laseriste toulouse, détatouage laser toulouse, laser couperose toulouse, épilation laser blagnac, laser tournefeuille'
-};
+import { pageMetadata } from '@/lib/seo'
+
+export const metadata = pageMetadata('/docteur-laser/',
+  'Épilation laser et détatouage à Toulouse | Docteur Laser',
+  'Zones traitées, prix et déroulement des séances d’épilation laser et de détatouage au cabinet du Dr Nadine Baron dans le quartier de Lardenne à Toulouse.')
+
 
 const epilationZones = [
   {
@@ -28,7 +28,7 @@ const epilationZones = [
     duration: '20-45 min',
     priceFrom: '120€',
     rating: 5,
-    href: '/actes/#epilation-clarity-2',
+    href: '/actes/epilation-clarity-2/',
     icon: <Target className="w-6 h-6" />,
   },
   {
@@ -37,7 +37,7 @@ const epilationZones = [
     duration: '30-60 min',
     priceFrom: '150€',
     rating: 5,
-    href: '/actes/#epilation-clarity-2',
+    href: '/actes/epilation-clarity-2/',
     icon: <Zap className="w-6 h-6" />,
   },
   {
@@ -46,7 +46,7 @@ const epilationZones = [
     duration: '15-30 min',
     priceFrom: '100€',
     rating: 4,
-    href: '/actes/#epilation-clarity-2',
+    href: '/actes/epilation-clarity-2/',
     icon: <Target className="w-6 h-6" />,
   },
   {
@@ -55,7 +55,7 @@ const epilationZones = [
     duration: '20-40 min',
     priceFrom: '120€',
     rating: 4,
-    href: '/actes/#epilation-clarity-2',
+    href: '/actes/epilation-clarity-2/',
     icon: <Zap className="w-6 h-6" />,
   },
   {
@@ -64,7 +64,7 @@ const epilationZones = [
     duration: '30-45 min',
     priceFrom: '180€',
     rating: 4,
-    href: '/actes/#epilation-clarity-2',
+    href: '/actes/epilation-clarity-2/',
     icon: <Shield className="w-6 h-6" />,
   },
 ];
@@ -85,7 +85,7 @@ const autresLasers = [
     duration: '30 min',
     priceFrom: '150€',
     rating: 5,
-    href: '/actes/#laser-vasculaire-ktp',
+    href: '/contact/',
     icon: <Shield className="w-6 h-6" />,
   },
 ];
@@ -146,11 +146,6 @@ export default function DocteurLaserPage() {
                   postalCode: '31100',
                   addressCountry: 'FR'
                 },
-                aggregateRating: {
-                  '@type': 'AggregateRating',
-                  ratingValue: '4.9',
-                  reviewCount: '150'
-                },
                 physician: {
                   '@type': 'Physician',
                   name: 'Dr Nadine Baron',
@@ -199,7 +194,7 @@ export default function DocteurLaserPage() {
 
       <Navbar />
 
-      <main>
+      <main id="main-content">
         {/* Hero Section Laser pas cher */}
         <section className="relative pt-24 pb-16 lg:pt-32 lg:pb-24 overflow-hidden bg-gradient-to-br from-white via-brand-subtle/20 to-laser-subtle/30">
           <div className="container relative">
@@ -918,7 +913,7 @@ export default function DocteurLaserPage() {
                   Prendre rendez-vous
                 </a>
                 <a
-                  href="/contact"
+                  href="/contact/"
                   className="inline-flex items-center gap-2 px-8 py-4 border-2 border-brand/30 text-brand rounded-full font-medium hover:border-brand hover:bg-brand/5 transition-all duration-300"
                 >
                   Poser une question

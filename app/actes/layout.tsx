@@ -1,18 +1,9 @@
-import { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Traitements Médecine Esthétique Toulouse | Laser, Injections | Dr Baron',
-  description: 'Tous nos soins de médecine esthétique à Toulouse : acide hyaluronique, épilation laser Clarity 2, Morpheus 8, peeling, cryolipolyse. Dr Nadine Baron ⭐ 4.9/5 · RDV en 48h.',
-  keywords: 'médecine esthétique Toulouse, injections acide hyaluronique, épilation laser Toulouse, Morpheus 8, HydraFacial, peelings médicaux, SCULPTRA, HIFU, Dr Nadine Baron',
-  alternates: {
-    canonical: 'https://lavillaesthetique-toulouse.com/actes/'
-  }
-};
+export const metadata = pageMetadata('/actes/',
+  'Soins de médecine esthétique à Toulouse | La Villa Esthétique',
+  'Découvrez les soins du Dr Nadine Baron à Toulouse Lardenne. Injections, épilation laser, HydraFacial, peelings, soins de la silhouette et bilan capillaire.')
 
-export default function ActesLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return children;
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return children
 }

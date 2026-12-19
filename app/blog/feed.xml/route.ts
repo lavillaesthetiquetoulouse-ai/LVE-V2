@@ -1,6 +1,8 @@
 import { getBlogPosts } from '@/lib/supabase';
 import { NextResponse } from 'next/server';
 
+export const revalidate = 3600;
+
 export async function GET() {
   const posts = await getBlogPosts();
   const siteUrl = 'https://lavillaesthetique-toulouse.com';
@@ -13,7 +15,7 @@ export async function GET() {
      xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Blog Médecine Esthétique - Dr Nadine Baron</title>
-    <link>${siteUrl}/blog</link>
+    <link>${siteUrl}/blog/</link>
     <description>Articles experts en médecine esthétique : épilation laser, injections anti-âge, soins du visage. Conseils scientifiques du Dr Nadine Baron à Toulouse.</description>
     <language>fr-FR</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
@@ -23,23 +25,23 @@ export async function GET() {
     <category>Médecine Esthétique</category>
     <category>Santé</category>
     <category>Dermatologie</category>
-    <copyright>© 2024 La Villa Esthétique. Tous droits réservés.</copyright>
+    <copyright>© La Villa Esthétique. Tous droits réservés.</copyright>
     <image>
-      <url>${siteUrl}/logo.png</url>
+      <url>${siteUrl}/logo-villa-esthetique.png</url>
       <title>Villa Esthétique Blog</title>
-      <link>${siteUrl}/blog</link>
+      <link>${siteUrl}/blog/</link>
     </image>
     ${posts.map(post => `
     <item>
       <title><![CDATA[${post.title}]]></title>
-      <link>${siteUrl}/blog/${post.slug}</link>
+      <link>${siteUrl}/blog/${encodeURIComponent(post.slug)}/</link>
       <description><![CDATA[${post.excerpt}]]></description>
       <content:encoded><![CDATA[${post.content || post.excerpt}]]></content:encoded>
-      <guid isPermaLink="true">${siteUrl}/blog/${post.slug}</guid>
+      <guid isPermaLink="true">${siteUrl}/blog/${encodeURIComponent(post.slug)}/</guid>
       <pubDate>${new Date(post.published_at).toUTCString()}</pubDate>
-      <dc:creator><![CDATA[Dr Nadine Baron]]></dc:creator>
+      <dc:creator><![CDATA[${post.author}]]></dc:creator>
       <category><![CDATA[${post.category}]]></category>
-      ${post.image_url ? `<media:content url="${post.image_url}" medium="image" />` : ''}
+      ${post.image_url ? `<media:content url="${post.image_url.replaceAll('&', '&amp;').replaceAll('"', '&quot;')}"  medium="image" />` : ''}
       <source url="${siteUrl}/blog/feed.xml">Blog Médecine Esthétique</source>
     </item>`).join('')}
   </channel>

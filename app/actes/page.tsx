@@ -1,24 +1,21 @@
 'use client';
 
+import { soins } from '@/lib/soins'
+import { site } from '@/lib/seo'
+import { mediaUrl } from '@/lib/media'
+import { SoinIllustration } from '@/components/soin-illustration'
 import { useState, useMemo } from 'react';
-import { Metadata } from 'next';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
-import { Breadcrumbs } from '@/components/breadcrumbs';
-import { OptimizedImage } from '@/components/OptimizedImage';
 import { Calendar, ArrowRight, Zap, Droplets, Sparkles, Heart, Shield, Star, Scissors, Eye, Sun, Users, Clock, CheckCircle, Target, Thermometer, Search, Filter, ExternalLink } from 'lucide-react';
-import { motion } from 'framer-motion';
 
 interface SoinData {
   title: string;
   description: string;
-  icon: React.ReactElement;
-  color: string;
   details: string[];
   duree: string;
   seances: string;
   resultats: string;
-  icon_small: React.ReactElement;
   zones?: string[];
   categories?: string[];
   blogLink?: string;
@@ -29,8 +26,6 @@ const soinsData: Record<string, SoinData> = {
   'injection-radiesse': {
     title: 'Injection de Radiesse',
     description: 'Inducteurs de collagène pour un rajeunissement naturel et durable',
-    icon: <OptimizedImage src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/injection%20(1).png" alt="Injection Radiesse" width={24} height={24} className="w-6 h-6" />,
-    color: 'from-purple-500 to-pink-500',
     details: [
       'Stimulation naturelle de la production de collagène',
       'Comblement des rides profondes et restauration des volumes',
@@ -42,13 +37,10 @@ const soinsData: Record<string, SoinData> = {
     duree: '30 à 45 minutes',
     seances: 'Renouvellement tous les 6-12 mois',
     resultats: 'Effet immédiat, amélioration progressive sur 3 mois',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/injection%20(1).png" alt="Injection Radiesse" className="w-6 h-6" />
   },
   'injection-acide-hyaluronique': {
     title: 'Injection d\'Acide Hyaluronique',
     description: 'Hydratation profonde et restauration des volumes pour un visage harmonieux',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/injection.png" alt="Injection Acide Hyaluronique" className="w-6 h-6" />,
-    color: 'from-pink-500 to-rose-500',
     details: [
       'Comblement des rides et sillons nasogéniens',
       'Augmentation et redéfinition des lèvres',
@@ -60,13 +52,10 @@ const soinsData: Record<string, SoinData> = {
     duree: '30 à 45 minutes',
     seances: 'Durée 6 à 12 mois selon le produit',
     resultats: 'Effet immédiat, résultat optimal sous 15 jours',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/injection.png" alt="Injection Acide Hyaluronique" className="w-6 h-6" />
   },
   'injection-polynucleotides': {
     title: 'Injection de Polynucléotides',
     description: 'Régénération cellulaire avancée pour une peau revitalisée',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/injection%20(2).png" alt="Injection Polynucléotides" className="w-6 h-6" />,
-    color: 'from-blue-500 to-cyan-500',
     details: [
       'Stimulation de la régénération cellulaire naturelle',
       'Amélioration de la qualité et texture de la peau',
@@ -78,13 +67,10 @@ const soinsData: Record<string, SoinData> = {
     duree: '30 à 45 minutes',
     seances: '3 à 4 séances espacées de 3-4 semaines',
     resultats: 'Amélioration progressive de la qualité de peau',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/injection%20(2).png" alt="Injection Polynucléotides" className="w-6 h-6" />
   },
   'injection-exosomes': {
     title: 'Injection d\'Exosomes',
     description: 'Thérapie régénérative de pointe pour un rajeunissement cellulaire optimal',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/injection%20(2).png" alt="Injection Exosomes" className="w-6 h-6" />,
-    color: 'from-amber-500 to-orange-500',
     details: [
       'Thérapie régénérative de dernière génération',
       'Stimulation intense de la régénération cellulaire',
@@ -96,13 +82,10 @@ const soinsData: Record<string, SoinData> = {
     duree: '45 à 60 minutes',
     seances: '3 à 6 séances selon les besoins',
     resultats: 'Régénération visible dès 2-3 semaines',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Morpheus8%20machine-dr-baron-la-villa-esthetique.png" alt="Injection Exosomes" className="w-6 h-6" />
   },
   'injection-sculptra': {
     title: 'SCULPTRA® - Médecine Régénérative',
     description: 'Stimulation naturelle du collagène pour un rajeunissement progressif et durable',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/injection%20(1).png" alt="Injection Sculptra" className="w-6 h-6" />,
-    color: 'from-indigo-500 to-purple-600',
     details: [
       'Acide poly-L-lactique (PLLA) biocompatible et biodégradable',
       'Stimulation de la production endogène de collagène',
@@ -116,13 +99,10 @@ const soinsData: Record<string, SoinData> = {
     duree: '45 à 60 minutes',
     seances: '2 à 3 séances espacées de plusieurs semaines',
     resultats: 'Amélioration progressive sur plusieurs semaines, durée 2 ans+',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/injection%20(1).png" alt="Injection Sculptra" className="w-6 h-6" />
   },
   'morpheus-8': {
     title: 'Morpheus 8 Visage et Corps',
     description: 'Microneedling RF révolutionnaire pour raffermir et retendre la peau',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/traitement-facial.png" alt="Morpheus 8" className="w-6 h-6" />,
-    color: 'from-purple-600 to-blue-600',
     details: [
       'Microneedling avec radiofréquence fractionnée',
       'Stimulation profonde du collagène et de l\'élastine',
@@ -134,13 +114,10 @@ const soinsData: Record<string, SoinData> = {
     duree: '60 à 90 minutes',
     seances: '3 à 6 séances espacées de 4-6 semaines',
     resultats: 'Raffermissement progressif sur 3-6 mois',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/traitement-facial.png" alt="Morpheus 8" className="w-6 h-6" />
   },
   'hifu-focus-dual': {
     title: 'HIFU Focus Dual DELEO',
     description: 'Lifting médical non chirurgical par ultrasons focalisés de haute intensité',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Laser%20CO2%20machine%20-%20dr-%20baron.png" alt="HIFU Focus Dual" className="w-6 h-6" />,
-    color: 'from-violet-600 to-fuchsia-600',
     details: [
       'Ultrasons focalisés de haute intensité (HIFU)',
       'Effet lifting sans chirurgie, sans cicatrice',
@@ -154,13 +131,10 @@ const soinsData: Record<string, SoinData> = {
     duree: '30 à 90 minutes selon les zones',
     seances: '1 à 2 séances selon les besoins',
     resultats: 'Effet tenseur immédiat, résultats optimaux sous 2-3 mois',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Laser%20CO2%20machine%20-%20dr-%20baron.png" alt="HIFU Focus Dual" className="w-6 h-6" />
   },
   'detatouage': {
     title: 'Détatouage Laser',
     description: 'Effacement progressif et sécurisé des tatouages par laser Q-switched',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/laser%20(1).png" alt="Détatouage Laser" className="w-6 h-6" />,
-    color: 'from-red-500 to-pink-500',
     details: [
       'Laser Q-switched multi-longueurs d\'onde',
       'Traitement efficace sur toutes les couleurs d\'encre',
@@ -172,13 +146,10 @@ const soinsData: Record<string, SoinData> = {
     duree: '15 à 45 minutes selon la taille',
     seances: '5 à 12 séances selon le tatouage',
     resultats: 'Éclaircissement progressif, effacement possible',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/laser%20(1).png" alt="Détatouage Laser" className="w-6 h-6" />
   },
   'hydrafacial': {
     title: 'HydraFacial',
     description: 'Soin révolutionnaire 3-en-1 : nettoyage, exfoliation et hydratation',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Hydrafacial%20machine.png" alt="HydraFacial" className="w-6 h-6" />,
-    color: 'from-cyan-500 to-blue-500',
     details: [
       'Nettoyage en profondeur et exfoliation douce',
       'Extraction des impuretés par aspiration douce',
@@ -190,13 +161,10 @@ const soinsData: Record<string, SoinData> = {
     duree: '45 à 60 minutes',
     seances: 'Séance unique ou cure selon les besoins',
     resultats: 'Éclat immédiat, peau lissée et hydratée',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Hydrafacial%20machine.png" alt="HydraFacial" className="w-6 h-6" />
   },
   'cryolipolyse': {
     title: 'Cryolipolyse',
     description: 'Destruction des cellules graisseuses par le froid pour sculpter la silhouette',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/body-ache.png" alt="Cryolipolyse" className="w-6 h-6" />,
-    color: 'from-blue-600 to-indigo-600',
     details: [
       'Destruction des cellules graisseuses par cristallisation à -10°C',
       'Traitement des bourrelets localisés : ventre, hanches, cuisses, bras',
@@ -208,13 +176,10 @@ const soinsData: Record<string, SoinData> = {
     duree: '60 à 90 minutes par zone',
     seances: 'Une à quatre séances par zone selon les besoins',
     resultats: 'Réduction visible des bourrelets sous 2-3 mois',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/body-ache.png" alt="Cryolipolyse" className="w-5 h-5" />
   },
   'cristal-fit': {
     title: 'Cristal Fit',
     description: 'Remodelage corporel par ondes électromagnétiques pour tonifier et sculpter',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Cristal%20fit%20machine.png" alt="Cristal Fit" className="w-6 h-6" />,
-    color: 'from-green-500 to-teal-500',
     details: [
       'Stimulation musculaire par ondes électromagnétiques',
       'Tonification et renforcement musculaire',
@@ -226,13 +191,10 @@ const soinsData: Record<string, SoinData> = {
     duree: '30 minutes par zone',
     seances: '6 à 8 séances espacées de 2-3 jours',
     resultats: 'Tonification visible dès 2-3 semaines',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Cristal%20fit%20machine.png" alt="Cristal Fit" className="w-6 h-6" />
   },
   'epilation-clarity-2': {
     title: 'Épilation Laser Clarity 2',
     description: 'Épilation définitive avec le laser Clarity 2, technologie de pointe',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/epilation%20(1).png" alt="Épilation Laser Clarity 2" className="w-6 h-6" />,
-    color: 'from-orange-500 to-red-500',
     details: [
       'Laser Clarity 2 dernière génération',
       'Traitement de toutes les zones du corps',
@@ -244,13 +206,10 @@ const soinsData: Record<string, SoinData> = {
     duree: '15 minutes à 1 heure selon la zone',
     seances: '6 à 8 séances en moyenne',
     resultats: 'Réduction progressive visible dès la 2ème séance',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/epilation%20(1).png" alt="Épilation Laser Clarity 2" className="w-5 h-5" />
   },
   'epilation-apilus': {
     title: 'Épilation Électrique APILUS',
     description: 'Épilation définitive de précision par électrolyse médicale',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/epilation%20(1).png" alt="Épilation Électrique APILUS" className="w-6 h-6" />,
-    color: 'from-yellow-500 to-orange-500',
     details: [
       'Technique d\'épilation définitive par électrolyse',
       'Idéale pour les poils fins, blancs, blonds ou roux',
@@ -262,13 +221,10 @@ const soinsData: Record<string, SoinData> = {
     duree: '15 à 30 minutes',
     seances: 'Variable selon la zone',
     resultats: 'Épilation définitive progressive',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/epilation%20(1).png" alt="Épilation Électrique APILUS" className="w-5 h-5" />
   },
   'lumiere-pulsee-lumecca': {
     title: 'Lumière Pulsée LUMECCA',
     description: 'Traitement des taches pigmentaires et lésions vasculaires par IPL',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/epilation%20(1).png" alt="Lumière Pulsée LUMECCA" className="w-6 h-6" />,
-    color: 'from-yellow-400 to-orange-400',
     details: [
       'IPL LUMECCA dernière génération',
       'Traitement des taches pigmentaires et lentigos',
@@ -280,13 +236,10 @@ const soinsData: Record<string, SoinData> = {
     duree: '30 à 45 minutes',
     seances: '1 à 3 séances selon les lésions',
     resultats: 'Amélioration visible dès la première séance',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Traitement%20laser%20carbone-CO2-machine-dr-baron-la-villa-esthetique.png" alt="Lumière Pulsée LUMECCA" className="w-5 h-5" />
   },
   'laser-co2-deka': {
     title: 'Laser CO2 DEKA',
     description: 'Resurfaçage cutané et traitement des cicatrices par laser CO2 fractionné',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Traitement%20laser%20carbone-CO2-machine-dr-baron-la-villa-esthetique.png" alt="Laser CO2 DEKA" className="w-6 h-6" />,
-    color: 'from-red-600 to-pink-600',
     details: [
       'Laser CO2 fractionné DEKA dernière génération',
       'Resurfaçage cutané pour rajeunissement',
@@ -298,13 +251,10 @@ const soinsData: Record<string, SoinData> = {
     duree: '45 à 60 minutes',
     seances: '1 à 3 séances selon les besoins',
     resultats: 'Amélioration progressive sur 3-6 mois',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Laser%20CO2%20machine%20-%20dr-%20baron.png" alt="Laser CO2 DEKA" className="w-5 h-5" />
   },
   'peelings-medicaux': {
     title: 'Peelings Médicaux',
     description: 'Renouvellement cellulaire par exfoliation contrôlée pour une peau éclatante',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/soin-de-la-peau.png" alt="Peelings Médicaux" className="w-6 h-6" />,
-    color: 'from-green-500 to-emerald-500',
     details: [
       'Peelings superficiels et moyens adaptés à votre peau',
       'Amélioration de la texture et de l\'éclat du teint',
@@ -316,7 +266,6 @@ const soinsData: Record<string, SoinData> = {
     duree: '30 à 45 minutes',
     seances: '1 à 3 séances selon le type de peeling',
     resultats: 'Peau plus lisse et éclatante sous 7-15 jours',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/soin-de-la-peau.png" alt="Peelings Médicaux" className="w-5 h-5" />,
     zones: ['visage', 'cou', 'décolleté'],
     categories: ['soins-visage', 'anti-age'],
     blogLink: '/blog/peelings-superficiels-guide-complet/'
@@ -324,8 +273,6 @@ const soinsData: Record<string, SoinData> = {
   'echographie': {
     title: 'Échographie Esthétique',
     description: 'Diagnostic et suivi des traitements par échographie haute résolution',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Echographie.png" alt="Échographie Esthétique" className="w-6 h-6" />,
-    color: 'from-gray-500 to-blue-500',
     details: [
       'Échographie haute résolution pour diagnostic esthétique',
       'Évaluation de la qualité de la peau et des tissus',
@@ -337,7 +284,6 @@ const soinsData: Record<string, SoinData> = {
     duree: '20 à 30 minutes',
     seances: 'Selon les besoins de diagnostic',
     resultats: 'Diagnostic précis pour traitement optimal',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Echographie.png" alt="Échographie Esthétique" className="w-5 h-5" />
   }
 };
 
@@ -369,125 +315,41 @@ export default function SoinsPage() {
 
   const filteredSoins = useMemo(() => {
     return Object.entries(soinsData).filter(([key, soin]) => {
-      const matchesCategory = activeCategory === 'tous' ||
-        soin.categories?.includes(activeCategory) ||
-        (activeCategory === 'injections' && soin.title.toLowerCase().includes('injection')) ||
-        (activeCategory === 'lasers' && (soin.title.toLowerCase().includes('laser') || soin.title.toLowerCase().includes('épilation'))) ||
-        (activeCategory === 'soins-visage' && (soin.zones?.includes('visage') || soin.title.toLowerCase().includes('visage') || soin.title.toLowerCase().includes('hydrafacial') || soin.title.toLowerCase().includes('peeling'))) ||
-        (activeCategory === 'soins-corps' && (soin.zones?.includes('corps') || soin.title.toLowerCase().includes('corps') || soin.title.toLowerCase().includes('cryolipolyse') || soin.title.toLowerCase().includes('cristal'))) ||
-        (activeCategory === 'anti-age' && (soin.title.toLowerCase().includes('morpheus') || soin.title.toLowerCase().includes('injection') || soin.title.toLowerCase().includes('co2')));
-
-      const matchesSearch = searchTerm === '' ||
-        soin.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        soin.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        soin.zones?.some(zone => zone.toLowerCase().includes(searchTerm.toLowerCase()));
-
+      const filters: Record<string, boolean> = {
+        injections: key.startsWith('injection-'),
+        lasers: /^(laser-|epilation-|lumiere-|detatouage)/.test(key),
+        'soins-visage': !['cryolipolyse', 'cristal-fit', 'detatouage'].includes(key),
+        'soins-corps': /^(cristal|cryolipolyse|epilation|morpheus|hifu|detatouage|echographie)/.test(key),
+        'anti-age': /^(morpheus|injection-|laser-|hifu|peelings|lumiere)/.test(key),
+      }
+      const matchesCategory = activeCategory === 'tous' || filters[activeCategory]
+      const normalize = (str: string) => str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      const matchesSearch = normalize([soin.title, soin.description, soins[key].name, ...(soin.zones || [])].join(' ')).includes(normalize(searchTerm.trim()))
       return matchesCategory && matchesSearch;
     });
   }, [activeCategory, searchTerm]);
   return (
     <>
-      {/* Schema JSON-LD pour les services médicaux */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'MedicalWebPage',
-            name: 'Soins de Médecine Esthétique - Villa Esthétique Toulouse',
-            description: 'Découvrez tous nos soins de médecine esthétique à Toulouse : épilation laser, injections acide hyaluronique, Morpheus 8, HydraFacial et peelings.',
-            url: 'https://lavillaesthetique-toulouse.com/actes/',
-            mainEntity: {
-              '@type': 'MedicalBusiness',
-              name: 'La Villa Esthétique',
-              url: 'https://lavillaesthetique-toulouse.com/',
-              telephone: '+33562140410',
-              email: 'dr.baron.nadine@gmail.com',
-              address: {
-                '@type': 'PostalAddress',
-                streetAddress: '286 Avenue de Lardenne',
-                addressLocality: 'Toulouse',
-                postalCode: '31100',
-                addressCountry: 'FR'
-              },
-              founder: {
-                '@type': 'Person',
-                name: 'Dr Nadine Baron',
-                jobTitle: 'Médecin Esthétique'
-              },
-              hasOfferCatalog: {
-                '@type': 'OfferCatalog',
-                name: 'Catalogue des Soins Esthétiques',
-                itemListElement: Object.entries(soinsData).map(([key, soin]) => ({
-                  '@type': 'Offer',
-                  itemOffered: {
-                    '@type': 'MedicalProcedure',
-                    name: soin.title,
-                    description: soin.description,
-                    url: `https://lavillaesthetique-toulouse.com/actes/`
-                  }
-                }))
-              }
-            },
-            breadcrumb: {
-              '@type': 'BreadcrumbList',
-              itemListElement: [
-                {
-                  '@type': 'ListItem',
-                  position: 1,
-                  name: 'Accueil',
-                  item: 'https://lavillaesthetique-toulouse.com/'
-                },
-                {
-                  '@type': 'ListItem',
-                  position: 2,
-                  name: 'Soins',
-                  item: 'https://lavillaesthetique-toulouse.com/actes/'
-                }
-              ]
-            }
-          }),
-        }}
-      />
-
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'ItemList', name: 'Les soins à La Villa Esthétique',
+        itemListElement: Object.entries(soinsData).map(([key, soin], index) => ({
+          '@type': 'ListItem', position: index + 1, name: soin.title, url: site + '/actes/' + key + '/',
+          image: new URL(mediaUrl('/soins/' + soins[key].file), site).href
+        }))
+      }) }} />
       <Navbar />
 
-      <main className="pt-16">
-        <div className="container">
-          <Breadcrumbs items={[{ label: 'Soins' }]} />
-        </div>
-
+      <main id="main-content" className="pt-16 sm:pt-20">
         {/* Hero */}
         <section className="py-12 bg-gradient-to-br from-neutral-50 to-brand-subtle">
           <div className="container">
-            <div className="text-center">
-              <h1 className="apple-title-hero">
-                <span className="bg-gradient-to-r from-neutral-900 via-brand to-laser bg-clip-text text-transparent">
-                  Nos Soins de <br />Médecine Esthétique
-                </span>
-              </h1>
-              <div className="max-w-4xl mx-auto">
-                <p className="text-xl text-neutral-700 leading-relaxed mb-8">
-                  Le <strong>Dr Nadine Baron</strong>, médecin esthétique expérimenté à <strong>Toulouse</strong>, vous propose une gamme complète de <strong>soins de médecine esthétique</strong> personnalisés.
-                  Découvrez nos <strong>injections d'acide hyaluronique</strong>, <strong>épilation laser définitive</strong>, soins <strong>anti-âge Morpheus 8</strong> et traitements <strong>HydraFacial</strong>,
-                  réalisés avec des équipements de dernière génération dans un environnement médical sécurisé.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <a
-                    href="https://www.doctolib.fr/medecine-morphologique-et-anti-age/toulouse/nadine-baron"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary-villa"
-                  >
-                    <Calendar className="w-5 h-5" />
-                    Prendre RDV
-                    <ArrowRight className="w-5 h-5" />
-                  </a>
-                  <a href="/contact/" className="btn-secondary">
-                    Poser une question
-                  </a>
-                </div>
+            <div className="grid items-center gap-8 md:grid-cols-[1.2fr_1fr]">
+              <div>
+                <h1 className="apple-title-hero">Nos soins de médecine esthétique <span className="text-brand">à Toulouse</span></h1>
+                <p className="text-lg text-neutral-700 leading-relaxed mb-6">Du soin du visage à l’épilation laser, retrouvez les actes proposés à La Villa Esthétique. Le Dr Nadine Baron vous aide à choisir une approche adaptée à votre peau et à vos attentes.</p>
+                <a className="btn-primary-villa" href="/contact/"><Calendar className="w-5 h-5" />Contacter le cabinet</a>
               </div>
+              <SoinIllustration slug="hydrafacial" priority />
             </div>
           </div>
         </section>
@@ -500,7 +362,8 @@ export default function SoinsPage() {
               <div className="relative">
                 <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-neutral-400" />
                 <input
-                  type="text"
+                  aria-label="Rechercher un soin ou une zone du corps"
+                  type="search"
                   placeholder="Rechercher un soin ou une zone du corps..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -514,6 +377,7 @@ export default function SoinsPage() {
               {categories.map((category) => (
                 <button
                   key={category.id}
+                  aria-pressed={activeCategory === category.id}
                   onClick={() => setActiveCategory(category.id)}
                   className={`flex items-center gap-2 px-4 py-2 rounded-full font-medium transition-all duration-300 ${activeCategory === category.id
                     ? 'bg-brand text-white shadow-lg'
@@ -528,7 +392,7 @@ export default function SoinsPage() {
 
             {/* Compteur de résultats */}
             <div className="text-center mb-8">
-              <p className="text-neutral-600">
+              <p role="status" className="text-neutral-600">
                 <span className="font-semibold text-brand">{filteredSoins.length}</span> soin{filteredSoins.length > 1 ? 's' : ''} trouvé{filteredSoins.length > 1 ? 's' : ''}
                 {searchTerm && (
                   <span> pour "<span className="font-medium">{searchTerm}</span>"</span>
@@ -542,114 +406,39 @@ export default function SoinsPage() {
         <section className="py-16">
           <div className="container">
             <div className="max-w-7xl mx-auto">
-              {/* Section Laser pas cher - Nouveauté */}
-              {activeCategory === 'tous' && !searchTerm && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.1 }}
-                  className="mb-16"
-                >
-                  <div className="bg-gradient-to-br from-brand-subtle/30 to-laser-subtle/30 rounded-3xl p-8 border-2 border-brand/20 relative overflow-hidden">
-                    {/* Badge Nouveauté */}
-                    <div className="absolute top-4 right-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg animate-pulse">
-                      NOUVEAUTÉ
-                    </div>
-
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-                      <div>
-                        <div className="flex items-center gap-4 mb-6">
-                          <div className="w-16 h-16 bg-gradient-to-br from-brand to-laser rounded-2xl flex items-center justify-center shadow-lg">
-                            <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/medecin.png" alt="Laser pas cher" className="w-8 h-8" />
-                          </div>
-                          <div>
-                            <h3 className="text-3xl font-outfit font-bold bg-gradient-to-r from-brand to-laser bg-clip-text text-transparent">
-                              Laser pas cher
-                            </h3>
-                            <p className="text-sm text-neutral-600 font-medium">
-                              Notre nouveau cabinet spécialisé
-                            </p>
-                          </div>
-                        </div>
-
-                        <p className="text-lg text-neutral-700 leading-relaxed mb-6">
-                          Découvrez notre nouveau cabinet entièrement dédié aux technologies laser de pointe.
-                          Épilation laser définitive, détatouage, lasers vasculaires et électrolyse médicale
-                          dans un environnement ultra-moderne.
-                        </p>
-
-                        <div className="space-y-3 mb-8">
-                          <div className="flex items-center gap-3">
-                            <CheckCircle className="w-5 h-5 text-success" />
-                            <span className="text-neutral-700">Épilation laser définitive (toutes zones)</span>
-                          </div>
-                          <div className="flex items-center gap-3">
-                            <CheckCircle className="w-5 h-5 text-success" />
-                            <span className="text-neutral-700">Détatouage par laser Q-switched</span>
-                          </div>
-                          <div className="flex items-center gap-3">
-                            <CheckCircle className="w-5 h-5 text-success" />
-                            <span className="text-neutral-700">Lasers vasculaires (couperose, angiomes)</span>
-                          </div>
-                          <div className="flex items-center gap-3">
-                            <CheckCircle className="w-5 h-5 text-success" />
-                            <span className="text-neutral-700">Électrolyse médicale de précision</span>
-                          </div>
-                        </div>
-
-                        <a
-                          href="/docteur-laser/"
-                          className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-brand to-laser text-white rounded-full font-semibold hover:from-brand-hover hover:to-laser-hover transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
-                        >
-                          <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/medecin.png" alt="Laser pas cher" className="w-5 h-5" />
-                          Découvrir Laser pas cher
-                          <ArrowRight className="w-5 h-5" />
-                        </a>
-                      </div>
-
-                      <div className="relative">
-                        <div className="aspect-[4/3] bg-gradient-to-br from-brand-subtle/50 to-laser-subtle/50 rounded-2xl overflow-hidden shadow-xl">
-                          <img
-                            src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/Docteur%20Laser.webp"
-                            alt="Cabinet Laser pas cher - Équipements de pointe"
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-                        <div className="absolute -bottom-4 -right-4 w-20 h-20 bg-white rounded-2xl shadow-xl flex items-center justify-center">
-                          <div className="text-center">
-                            <div className="text-lg font-bold text-brand">NEW</div>
-                            <div className="text-xs text-neutral-600">2024</div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
+              <nav className="flex flex-wrap gap-3 mb-8" aria-label="Guides par soin">
+                {[
+                  ['/greffe-cheveux-toulouse/', 'Greffe de cheveux'],
+                  ['/actes/injection-levres/', 'Injections des lèvres'],
+                  ['/actes/epilation-laser-aisselles/', 'Épilation des aisselles'],
+                  ['/docteur-laser/', 'Laser pas cher']
+                ].map(([href, label]) => (
+                  <a key={href} href={href} className="inline-flex items-center gap-2 rounded-full border border-brand/30 px-4 py-2 text-sm text-neutral-800 hover:border-brand">
+                    {label} <ArrowRight size={16} aria-hidden="true" />
+                  </a>
+                ))}
+              </nav>
 
               {/* Liste des soins filtrés - Format horizontal élargi */}
               <div className="space-y-6">
                 {filteredSoins.map(([soinKey, soin], index) => (
-                  <motion.div
+                  <div
                     key={soinKey}
                     id={soinKey}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: index * 0.1 }}
+
+
+
                     className="group bg-white rounded-2xl shadow-lg border border-neutral-200 overflow-hidden hover:shadow-xl transition-all duration-300 hover:border-brand/20 hover:-translate-y-1"
                   >
                     <div className="p-4 sm:p-6 lg:p-8">
-                      {/* Header responsive */}
-                      <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-6 mb-6">
-                        <div className={`flex items-center justify-center w-16 h-16 bg-gradient-to-br ${soin.color} rounded-2xl text-white flex-shrink-0 shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:shadow-xl self-center sm:self-start`}>
-                          <div className="w-8 h-8 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                            {soin.icon}
-                          </div>
-                        </div>
-                        <div className="flex-1 text-center sm:text-left">
-                          <h3 className="text-2xl sm:text-3xl font-outfit font-bold text-neutral-900 mb-3">
-                            {soin.title}
-                          </h3>
+                      <div className="grid md:grid-cols-2 items-center gap-6 lg:gap-10 mb-6">
+                        <a href={`/actes/${soinKey}/`} className={index % 2 ? '' : 'md:order-last'}>
+                          <SoinIllustration slug={soinKey} />
+                        </a>
+                        <div>
+                          <h2 className="text-2xl sm:text-3xl font-outfit font-bold text-neutral-900 mb-3">
+                            <a href={`/actes/${soinKey}/`}>{soin.title}</a>
+                          </h2>
                           <p className="text-base sm:text-lg text-neutral-600 leading-relaxed mb-4">
                             {soin.description}
                           </p>
@@ -735,16 +524,16 @@ export default function SoinsPage() {
                         </div>
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
 
               {/* Message si aucun résultat */}
               {filteredSoins.length === 0 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6 }}
+                <div
+
+
+
                   className="text-center py-16"
                 >
                   <div className="w-24 h-24 bg-neutral-100 rounded-full flex items-center justify-center mx-auto mb-6">
@@ -765,7 +554,7 @@ export default function SoinsPage() {
                   >
                     Réinitialiser les filtres
                   </button>
-                </motion.div>
+                </div>
               )}
             </div>
           </div>

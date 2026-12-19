@@ -1,11 +1,12 @@
-'use client';
+import { SoinIllustration } from '@/components/soin-illustration'
+import { treatmentMetadata } from '@/lib/seo'
+export const metadata = treatmentMetadata('injection-levres')
+
 
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
-import { Breadcrumbs } from '@/components/breadcrumbs';
 import { FAQ } from '@/components/faq';
 import { Calendar, ArrowRight, Clock, Target, CheckCircle, Star, Shield, Thermometer, AlertCircle, Phone } from 'lucide-react';
-import { motion } from 'framer-motion';
 
 const faqItems = [
   {
@@ -108,35 +109,27 @@ export default function InjectionLevresPage() {
 
       <Navbar />
 
-      <main className="pt-16">
-        <div className="container">
-          <Breadcrumbs items={[
-            { label: 'Soins', href: '/actes/' },
-            { label: 'Injection Lèvres – Acide Hyaluronique' },
-          ]} />
-        </div>
-
+      <main id="main-content" className="pt-16 sm:pt-20">
         {/* Hero Section */}
         <section className="py-12 bg-gradient-to-br from-neutral-50 to-brand-subtle">
           <div className="container">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
+            <div
+
+
+
               className="max-w-5xl mx-auto"
             >
-              <div className="flex flex-col md:flex-row items-start gap-6 mb-8">
-                <div className="flex items-center justify-center w-20 h-20 bg-gradient-to-br from-pink-400 to-rose-500 rounded-3xl text-white flex-shrink-0 shadow-xl text-3xl">
-                  💋
-                </div>
-                <div className="flex-1">
-                  <h1 className="text-4xl lg:text-5xl font-outfit font-bold text-neutral-900 mb-4">
+              <div className="grid md:grid-cols-[1.2fr_1fr] items-center gap-8 mb-8">
+                <div>
+                  <p className="font-semibold text-sm text-brand mb-4">La Villa Esthétique · Toulouse Lardenne</p>
+                  <h1 className="text-3xl lg:text-5xl font-outfit font-bold text-neutral-900 mb-4">
                     Injection Lèvres – Acide Hyaluronique
                   </h1>
                   <p className="text-xl text-neutral-700 leading-relaxed">
                     Augmentation naturelle et redéfinition des lèvres à l'acide hyaluronique. Résultats immédiats, effet naturel, par le Dr Nadine Baron à Toulouse.
                   </p>
                 </div>
+                <SoinIllustration slug="injection-levres" priority />
               </div>
 
               {/* Quick Info Cards */}
@@ -163,7 +156,7 @@ export default function InjectionLevresPage() {
                   <p className="text-neutral-600">Immédiats, définitifs à J+7-14</p>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </section>
 
@@ -175,10 +168,10 @@ export default function InjectionLevresPage() {
                 {/* Left Column */}
                 <div className="lg:col-span-2 space-y-8">
                   {/* Long Description */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.1 }}
+                  <div
+
+
+
                     className="bg-white rounded-2xl p-8 shadow-lg border border-neutral-200"
                   >
                     <h2 className="text-2xl font-outfit font-bold text-neutral-900 mb-4">
@@ -187,13 +180,13 @@ export default function InjectionLevresPage() {
                     <p className="text-neutral-700 leading-relaxed text-lg">
                       {longDescription}
                     </p>
-                  </motion.div>
+                  </div>
 
                   {/* Details */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.2 }}
+                  <div
+
+
+
                     className="bg-white rounded-2xl p-8 shadow-lg border border-neutral-200"
                   >
                     <h2 className="text-2xl font-outfit font-bold text-neutral-900 mb-6 flex items-center gap-2">
@@ -208,13 +201,13 @@ export default function InjectionLevresPage() {
                         </div>
                       ))}
                     </div>
-                  </motion.div>
+                  </div>
 
                   {/* Medical Disclaimer */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.3 }}
+                  <div
+
+
+
                     className="bg-blue-50 rounded-2xl p-6 border border-blue-200"
                   >
                     <div className="flex items-start gap-3">
@@ -228,16 +221,16 @@ export default function InjectionLevresPage() {
                         </p>
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 </div>
 
                 {/* Right Column - Sidebar */}
                 <div className="lg:col-span-1 space-y-6">
                   {/* CTA Card */}
-                  <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.6, delay: 0.2 }}
+                  <div
+
+
+
                     className="bg-gradient-to-br from-brand to-laser rounded-2xl p-6 text-white shadow-xl sticky top-24"
                   >
                     <h3 className="text-2xl font-outfit font-bold mb-4">
@@ -264,13 +257,13 @@ export default function InjectionLevresPage() {
                         05 62 14 04 10
                       </a>
                     </div>
-                  </motion.div>
+                  </div>
 
                   {/* Pricing Info */}
-                  <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.6, delay: 0.3 }}
+                  <div
+
+
+
                     className="bg-white rounded-2xl p-6 shadow-lg border border-neutral-200"
                   >
                     <div className="flex items-center gap-2 mb-3">
@@ -282,13 +275,13 @@ export default function InjectionLevresPage() {
                     <p className="text-sm text-neutral-700 leading-relaxed">
                       Les tarifs dépendent du volume de produit et du protocole personnalisé. Un devis détaillé vous sera remis lors de votre consultation.
                     </p>
-                  </motion.div>
+                  </div>
 
                   {/* Safety Info */}
-                  <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.6, delay: 0.4 }}
+                  <div
+
+
+
                     className="bg-white rounded-2xl p-6 shadow-lg border border-neutral-200"
                   >
                     <div className="flex items-center gap-2 mb-3">
@@ -315,7 +308,7 @@ export default function InjectionLevresPage() {
                         <span>Traitement réversible par hyaluronidase</span>
                       </li>
                     </ul>
-                  </motion.div>
+                  </div>
                 </div>
               </div>
             </div>

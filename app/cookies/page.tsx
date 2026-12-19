@@ -1,6 +1,5 @@
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
-import { Breadcrumbs } from '@/components/breadcrumbs';
 import { Cookie, Settings, BarChart3, Shield } from 'lucide-react';
 
 export default function CookiesPage() {
@@ -8,11 +7,7 @@ export default function CookiesPage() {
     <>
       <Navbar />
 
-      <main className="pt-16">
-        <div className="container">
-          <Breadcrumbs items={[{ label: 'Gestion des Cookies' }]} />
-        </div>
-
+      <main id="main-content" className="pt-16 sm:pt-20">
         <section className="py-12 bg-gradient-to-br from-neutral-50 to-white">
           <div className="container">
             <div className="max-w-4xl mx-auto">

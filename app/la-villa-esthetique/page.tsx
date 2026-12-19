@@ -3,7 +3,6 @@
 import { Metadata } from 'next';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
-import { Breadcrumbs } from '@/components/breadcrumbs';
 import { Calendar, ArrowRight, Heart, Shield, Star, Sparkles, Users, Award, Eye, Camera, MapPin, Clock } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -233,11 +232,7 @@ export default function VillaEsthetiquePage() {
 
       <Navbar />
 
-      <main className="pt-16">
-        <div className="container">
-          <Breadcrumbs items={[{ label: 'La Villa Esthétique' }]} />
-        </div>
-
+      <main id="main-content" className="pt-16 sm:pt-20">
         {/* Hero */}
         <section className="py-12 bg-gradient-to-br from-neutral-50 to-brand-subtle">
           <div className="container">

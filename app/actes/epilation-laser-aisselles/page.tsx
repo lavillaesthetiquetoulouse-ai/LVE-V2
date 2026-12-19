@@ -1,15 +1,12 @@
-import { Metadata } from 'next';
+import { SoinIllustration } from '@/components/soin-illustration'
+import { treatmentMetadata } from '@/lib/seo'
+export const metadata = treatmentMetadata('epilation-laser-aisselles')
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
-import { Breadcrumbs } from '@/components/breadcrumbs';
 import { FAQ } from '@/components/faq';
 import { Calendar, ArrowRight, Clock, Users, Shield, AlertTriangle, CheckCircle, Zap, Thermometer, Heart } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'Épilation Laser Aisselles Toulouse | Dr Nadine Baron - Villa Esthétique',
-  description: 'Épilation laser aisselles à Toulouse (Lardenne). Dr Nadine Baron, laser diode dernière génération. Résultats durables, confort optimal.',
-  keywords: 'épilation laser aisselles, Toulouse, Lardenne, Dr Nadine Baron, laser diode, épilation définitive',
-};
+
 
 const contraindications = [
   'Grossesse et allaitement',
@@ -140,14 +137,7 @@ export default function EpilationLaserAissellesPage() {
 
       <Navbar />
 
-      <main className="pt-16">
-        <div className="container">
-          <Breadcrumbs items={[
-            { label: 'Soins', href: '/actes/' },
-            { label: 'Épilation Laser Aisselles' }
-          ]} />
-        </div>
-
+      <main id="main-content" className="pt-16 sm:pt-20">
         {/* Hero */}
         <section className="py-12">
           <div className="container">
@@ -160,7 +150,7 @@ export default function EpilationLaserAissellesPage() {
                     </span>
                   </h1>
 
-                  {/* TL;DR */}
+                  <div className="my-6"><SoinIllustration slug="epilation-laser-aisselles" priority /></div>
                   <div className="bg-brand-subtle rounded-xl p-6 mb-8">
                     <h2 className="font-outfit font-semibold text-lg text-neutral-900 mb-3">
                       L'essentiel en 30 secondes

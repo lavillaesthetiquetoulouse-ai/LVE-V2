@@ -1,24 +1,22 @@
-'use client';
+import { SoinIllustration } from '@/components/soin-illustration'
+import { soins } from '@/lib/soins'
+import { site } from '@/lib/seo'
+import { mediaUrl } from '@/lib/media'
 
-import { useParams } from 'next/navigation';
+
+import { notFound } from 'next/navigation';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
-import { Breadcrumbs } from '@/components/breadcrumbs';
 import { Calendar, ArrowRight, Clock, Target, CheckCircle, Star, Shield, Thermometer, AlertCircle, Phone } from 'lucide-react';
-import { motion } from 'framer-motion';
-import { OptimizedImage } from '@/components/OptimizedImage';
 import { FAQ } from '@/components/faq';
 
 interface SoinData {
   title: string;
   description: string;
-  icon: React.ReactElement;
-  color: string;
   details: string[];
   duree: string;
   seances: string;
   resultats: string;
-  icon_small: React.ReactElement;
   zones?: string[];
   categories?: string[];
   blogLink?: string;
@@ -29,8 +27,6 @@ const soinsData: Record<string, SoinData> = {
   'injection-radiesse': {
     title: 'Injection de Radiesse',
     description: 'Inducteurs de collagène pour un rajeunissement naturel et durable',
-    icon: <OptimizedImage src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/injection%20(1).png" alt="Injection Radiesse" width={24} height={24} className="w-6 h-6" />,
-    color: 'from-purple-500 to-pink-500',
     details: [
       'Stimulation naturelle de la production de collagène',
       'Comblement des rides profondes et restauration des volumes',
@@ -42,14 +38,11 @@ const soinsData: Record<string, SoinData> = {
     duree: '30 à 45 minutes',
     seances: 'Renouvellement tous les 6-12 mois',
     resultats: 'Effet immédiat, amélioration progressive sur 3 mois',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/injection%20(1).png" alt="Injection Radiesse" className="w-6 h-6" />,
     longDescription: "Le Radiesse® est un produit injectable révolutionnaire qui agit comme un véritable inducteur de collagène. Composé d'hydroxyapatite de calcium (CaHA), le Radiesse® stimule naturellement la production de collagène par votre organisme, offrant ainsi des résultats à la fois immédiats et durables. Ce traitement de médecine esthétique est idéal pour restaurer les volumes perdus avec l'âge, corriger les rides profondes et redéfinir l'ovale du visage. Le Dr Nadine Baron utilise cette technique innovante pour obtenir un effet lifting naturel sans chirurgie. Les résultats se développent progressivement sur plusieurs mois, pour un rajeunissement harmonieux et subtil du visage."
   },
   'injection-acide-hyaluronique': {
     title: 'Injection d\'Acide Hyaluronique',
     description: 'Hydratation profonde et restauration des volumes pour un visage harmonieux',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/injection.png" alt="Injection Acide Hyaluronique" className="w-6 h-6" />,
-    color: 'from-pink-500 to-rose-500',
     details: [
       'Comblement des rides et sillons nasogéniens',
       'Augmentation et redéfinition des lèvres',
@@ -61,14 +54,11 @@ const soinsData: Record<string, SoinData> = {
     duree: '30 à 45 minutes',
     seances: 'Durée 6 à 12 mois selon le produit',
     resultats: 'Effet immédiat, résultat optimal sous 15 jours',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/injection.png" alt="Injection Acide Hyaluronique" className="w-6 h-6" />,
     longDescription: "L'acide hyaluronique est la molécule star de la médecine esthétique moderne. Naturellement présent dans notre organisme, il possède une capacité exceptionnelle à retenir l'eau, assurant hydratation et volume à la peau. Avec l'âge, notre production d'acide hyaluronique diminue, entraînant l'apparition de rides et une perte de volume. Les injections d'acide hyaluronique permettent de corriger ces signes du vieillissement de manière naturelle et progressive. Le Dr Nadine Baron utilise exclusivement des produits de dernière génération, certifiés CE et parfaitement résorbables. Que ce soit pour combler les sillons nasogéniens, redessiner l'ovale du visage, augmenter les lèvres ou simplement hydrater la peau en profondeur (skinboosters), l'acide hyaluronique offre des résultats immédiats et harmonieux, pour un visage rajeuni et naturel."
   },
   'injection-polynucleotides': {
     title: 'Injection de Polynucléotides',
     description: 'Régénération cellulaire avancée pour une peau revitalisée',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/injection%20(2).png" alt="Injection Polynucléotides" className="w-6 h-6" />,
-    color: 'from-blue-500 to-cyan-500',
     details: [
       'Stimulation de la régénération cellulaire naturelle',
       'Amélioration de la qualité et texture de la peau',
@@ -80,14 +70,11 @@ const soinsData: Record<string, SoinData> = {
     duree: '30 à 45 minutes',
     seances: '3 à 4 séances espacées de 3-4 semaines',
     resultats: 'Amélioration progressive de la qualité de peau',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/injection%20(2).png" alt="Injection Polynucléotides" className="w-6 h-6" />,
     longDescription: "Les polynucléotides représentent une avancée majeure en médecine esthétique régénérative. Ces molécules naturelles, dérivées d'ADN hautement purifié, stimulent les mécanismes naturels de réparation et de régénération cellulaire de la peau. Le traitement par polynucléotides améliore significativement la qualité, la texture et l'hydratation de la peau. Il est particulièrement efficace pour traiter les cernes, la fatigue cutanée et les premiers signes de vieillissement. Le Dr Nadine Baron établit un protocole personnalisé selon vos besoins spécifiques, généralement composé de 3 à 4 séances espacées de quelques semaines. Les résultats se développent progressivement, révélant une peau visiblement plus saine, plus lumineuse et mieux hydratée."
   },
   'injection-exosomes': {
     title: 'Injection d\'Exosomes',
     description: 'Thérapie régénérative de pointe pour un rajeunissement cellulaire optimal',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/injection%20(2).png" alt="Injection Exosomes" className="w-6 h-6" />,
-    color: 'from-amber-500 to-orange-500',
     details: [
       'Thérapie régénérative de dernière génération',
       'Stimulation intense de la régénération cellulaire',
@@ -99,14 +86,11 @@ const soinsData: Record<string, SoinData> = {
     duree: '45 à 60 minutes',
     seances: '3 à 6 séances selon les besoins',
     resultats: 'Régénération visible dès 2-3 semaines',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Morpheus8%20machine-dr-baron-la-villa-esthetique.png" alt="Injection Exosomes" className="w-6 h-6" />,
     longDescription: "Les exosomes représentent le summum de la médecine esthétique régénérative. Ces vésicules microscopiques, véritables messagers cellulaires, contiennent des protéines, des facteurs de croissance et des acides nucléiques qui stimulent intensément la régénération et la réparation des tissus cutanés. Cette thérapie de dernière génération permet d'obtenir des résultats spectaculaires en termes d'amélioration de la qualité de peau, de réduction des rides et ridules, et de restauration de l'éclat et de la fermeté du visage. Le Dr Nadine Baron propose cette technique révolutionnaire pour un rajeunissement cellulaire optimal. Les premiers résultats sont visibles dès 2 à 3 semaines, avec une amélioration continue sur plusieurs mois."
   },
   'injection-sculptra': {
     title: 'SCULPTRA® - Médecine Régénérative',
     description: 'Stimulation naturelle du collagène pour un rajeunissement progressif et durable',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/injection%20(1).png" alt="Injection Sculptra" className="w-6 h-6" />,
-    color: 'from-indigo-500 to-purple-600',
     details: [
       'Acide poly-L-lactique (PLLA) biocompatible et biodégradable',
       'Stimulation de la production endogène de collagène',
@@ -120,14 +104,11 @@ const soinsData: Record<string, SoinData> = {
     duree: '45 à 60 minutes',
     seances: '2 à 3 séances espacées de plusieurs semaines',
     resultats: 'Amélioration progressive sur plusieurs semaines, durée 2 ans+',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/injection%20(1).png" alt="Injection Sculptra" className="w-6 h-6" />,
     longDescription: "SCULPTRA® est bien plus qu'un simple produit de comblement : c'est une véritable thérapie de médecine régénérative. Composé d'acide poly-L-lactique (PLLA), SCULPTRA® stimule progressivement et naturellement la production de collagène par votre organisme. Contrairement aux produits de comblement classiques qui apportent un volume immédiat, SCULPTRA® agit en profondeur pour restaurer le capital collagène perdu avec l'âge. Les résultats se développent progressivement sur plusieurs semaines et peuvent durer jusqu'à 2 ans ou plus. Le Dr Nadine Baron utilise SCULPTRA® pour traiter la perte de volume et le relâchement cutané au niveau du visage (tempes, joues, pommettes, sillons, ovale) mais également sur le corps (cou, décolleté, fesses, hanches, cuisses). Cette approche globale de rajeunissement offre des résultats naturels et durables, pour une amélioration progressive et harmonieuse de votre apparence."
   },
   'morpheus-8': {
     title: 'Morpheus 8 Visage et Corps',
     description: 'Microneedling RF révolutionnaire pour raffermir et retendre la peau',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/traitement-facial.png" alt="Morpheus 8" className="w-6 h-6" />,
-    color: 'from-purple-600 to-blue-600',
     details: [
       'Microneedling avec radiofréquence fractionnée',
       'Stimulation profonde du collagène et de l\'élastine',
@@ -139,14 +120,11 @@ const soinsData: Record<string, SoinData> = {
     duree: '60 à 90 minutes',
     seances: '3 à 6 séances espacées de 4-6 semaines',
     resultats: 'Raffermissement progressif sur 3-6 mois',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/traitement-facial.png" alt="Morpheus 8" className="w-6 h-6" />,
     longDescription: "Morpheus 8 est la technologie révolutionnaire qui combine le microneedling et la radiofréquence fractionnée pour un raffermissement cutané en profondeur. Cette technique de pointe permet de traiter le relâchement cutané, d'améliorer la texture de la peau et de réduire l'apparence des cicatrices, aussi bien sur le visage que sur le corps. Les micro-aiguilles pénètrent dans les couches profondes de la peau et délivrent de l'énergie par radiofréquence, stimulant ainsi la production de collagène et d'élastine. Le Dr Nadine Baron propose Morpheus 8 pour le visage et Morpheus Body (3D) pour les zones corporelles nécessitant un raffermissement. Les résultats sont progressifs et spectaculaires, avec une amélioration continue sur 3 à 6 mois. Cette technique est particulièrement efficace pour traiter le relâchement de l'ovale du visage, les bajoues, le cou, mais également l'abdomen, les bras et les cuisses."
   },
   'hifu-focus-dual': {
     title: 'HIFU Focus Dual DELEO',
     description: 'Lifting médical non chirurgical par ultrasons focalisés de haute intensité',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Laser%20CO2%20machine%20-%20dr-%20baron.png" alt="HIFU Focus Dual" className="w-6 h-6" />,
-    color: 'from-violet-600 to-fuchsia-600',
     details: [
       'Ultrasons focalisés de haute intensité (HIFU)',
       'Effet lifting sans chirurgie, sans cicatrice',
@@ -160,14 +138,11 @@ const soinsData: Record<string, SoinData> = {
     duree: '30 à 90 minutes selon les zones',
     seances: '1 à 2 séances selon les besoins',
     resultats: 'Effet tenseur immédiat, résultats optimaux sous 2-3 mois',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Laser%20CO2%20machine%20-%20dr-%20baron.png" alt="HIFU Focus Dual" className="w-6 h-6" />,
     longDescription: "Le HIFU Focus Dual DELEO représente l'alternative non chirurgicale au lifting traditionnel. Cette technologie révolutionnaire utilise des ultrasons focalisés de haute intensité (HIFU) pour agir en profondeur sur les structures de soutien du visage, sans incision ni cicatrice. Les ultrasons créent des points de coagulation thermique dans les couches profondes de la peau, déclenchant une contraction immédiate des tissus et stimulant la production de collagène neuf. Le Dr Nadine Baron utilise le HIFU Focus Dual pour traiter efficacement le relâchement de l'ovale du visage, les bajoues et le cou. Le grand avantage de cette technique est l'absence totale d'éviction sociale : vous pouvez reprendre vos activités immédiatement après la séance. Les résultats sont à la fois immédiats (effet tenseur) et progressifs (stimulation du collagène sur 2-3 mois), pour un rajeunissement naturel et subtil du visage."
   },
   'detatouage': {
     title: 'Détatouage Laser',
     description: 'Effacement progressif et sécurisé des tatouages par laser Q-switched',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/laser%20(1).png" alt="Détatouage Laser" className="w-6 h-6" />,
-    color: 'from-red-500 to-pink-500',
     details: [
       'Laser Q-switched multi-longueurs d\'onde',
       'Traitement efficace sur toutes les couleurs d\'encre',
@@ -179,14 +154,11 @@ const soinsData: Record<string, SoinData> = {
     duree: '15 à 45 minutes selon la taille',
     seances: '5 à 12 séances selon le tatouage',
     resultats: 'Éclaircissement progressif, effacement possible',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/laser%20(1).png" alt="Détatouage Laser" className="w-6 h-6" />,
     longDescription: "Le détatouage laser est la technique de référence pour effacer progressivement et en toute sécurité les tatouages dont vous ne souhaitez plus. Le laser Q-switched émet des impulsions ultra-courtes qui fragmentent les pigments d'encre en microparticules, naturellement éliminées par le système lymphatique de l'organisme. Le cabinet La Villa Esthétique dispose d'un laser Q-switched multi-longueurs d'onde permettant de traiter efficacement toutes les couleurs d'encre (noir, bleu, vert, rouge, etc.). Le Dr Nadine Baron établit un protocole personnalisé en fonction de la taille du tatouage, de son âge, des couleurs utilisées et de votre type de peau. L'effacement se fait progressivement sur plusieurs séances (généralement 5 à 12 séances espacées de 6 à 8 semaines), respectant l'intégrité de votre peau. Un suivi attentif et des conseils post-traitement vous sont fournis pour optimiser la cicatrisation et les résultats."
   },
   'hydrafacial': {
     title: 'HydraFacial',
     description: 'Soin révolutionnaire 3-en-1 : nettoyage, exfoliation et hydratation',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Hydrafacial%20machine.png" alt="HydraFacial" className="w-6 h-6" />,
-    color: 'from-cyan-500 to-blue-500',
     details: [
       'Nettoyage en profondeur et exfoliation douce',
       'Extraction des impuretés par aspiration douce',
@@ -198,14 +170,11 @@ const soinsData: Record<string, SoinData> = {
     duree: '45 à 60 minutes',
     seances: 'Séance unique ou cure selon les besoins',
     resultats: 'Éclat immédiat, peau lissée et hydratée',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Hydrafacial%20machine.png" alt="HydraFacial" className="w-6 h-6" />,
     longDescription: "L'HydraFacial est le soin du visage de nouvelle génération qui révolutionne l'approche des soins esthétiques. Ce traitement médical 3-en-1 combine le nettoyage en profondeur, l'exfoliation douce et l'hydratation intense en une seule séance. La technologie brevetée Vortex-Fusion permet d'extraire les impuretés et les points noirs par aspiration douce, tout en infusant simultanément des sérums ultra-concentrés personnalisés selon votre type de peau. Le soin HydraFacial s'adapte à tous les types de peau et à toutes les problématiques : peau déshydratée, terne, grasse, acnéique, mature, ou présentant des signes de vieillissement. Les résultats sont visibles immédiatement : votre peau est éclatante, lissée, hydratée et visiblement rajeunie. Sans aucune éviction sociale, vous pouvez reprendre vos activités immédiatement après la séance. Le Dr Nadine Baron recommande une séance ponctuelle avant un événement important, ou une cure de plusieurs séances pour des résultats optimaux et durables."
   },
   'cryolipolyse': {
     title: 'Cryolipolyse',
     description: 'Destruction des cellules graisseuses par le froid pour sculpter la silhouette',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/body-ache.png" alt="Cryolipolyse" className="w-6 h-6" />,
-    color: 'from-blue-600 to-indigo-600',
     details: [
       'Destruction des cellules graisseuses par cristallisation à -10°C',
       'Traitement des bourrelets localisés : ventre, hanches, cuisses, bras',
@@ -217,14 +186,11 @@ const soinsData: Record<string, SoinData> = {
     duree: '60 à 90 minutes par zone',
     seances: 'Une à quatre séances par zone selon les besoins',
     resultats: 'Réduction visible des bourrelets sous 2-3 mois',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/body-ache.png" alt="Cryolipolyse" className="w-5 h-5" />,
     longDescription: "La cryolipolyse est la technique de référence pour éliminer définitivement les amas graisseux localisés sans chirurgie, sans anesthésie et sans éviction sociale. Le principe est simple mais redoutablement efficace : le froid contrôlé (environ -10°C) cristallise les cellules graisseuses (adipocytes) qui sont ensuite naturellement éliminées par le système lymphatique de l'organisme au fil des semaines. Le Dr Nadine Baron utilise cette technique pour traiter les bourrelets rebelles qui résistent au régime et à l'exercice physique : poignées d'amour, ventre, culotte de cheval, face interne des cuisses, bras, dos. Chaque séance permet de réduire de 20 à 25% la masse graisseuse de la zone traitée. Les résultats sont progressifs et visibles dès 3 semaines, avec un résultat optimal sous 2 à 3 mois. Selon l'importance de l'amas graisseux et vos objectifs, une à quatre séances peuvent être nécessaires. La cryolipolyse permet de sculpter durablement votre silhouette, pour un résultat naturel et harmonieux."
   },
   'cristal-fit': {
     title: 'Cristal Fit',
     description: 'Remodelage corporel par ondes électromagnétiques pour tonifier et sculpter',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Cristal%20fit%20machine.png" alt="Cristal Fit" className="w-6 h-6" />,
-    color: 'from-green-500 to-teal-500',
     details: [
       'Stimulation musculaire par ondes électromagnétiques',
       'Tonification et renforcement musculaire',
@@ -236,14 +202,11 @@ const soinsData: Record<string, SoinData> = {
     duree: '30 minutes par zone',
     seances: '6 à 8 séances espacées de 2-3 jours',
     resultats: 'Tonification visible dès 2-3 semaines',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Cristal%20fit%20machine.png" alt="Cristal Fit" className="w-6 h-6" />,
     longDescription: "Cristal Fit est la technologie révolutionnaire qui permet de tonifier et renforcer vos muscles sans le moindre effort physique. Grâce aux ondes électromagnétiques de haute intensité (HIFEM), cette technique déclenche des contractions musculaires supramaximales impossibles à obtenir par l'exercice physique volontaire. Une séance de 30 minutes équivaut à environ 20 000 contractions musculaires ! Le Dr Nadine Baron utilise Cristal Fit pour sculpter et raffermir l'abdomen, les fessiers, les bras et les cuisses. Cette technique est idéale pour les personnes souhaitant renforcer leur masse musculaire, améliorer leur tonicité et redessiner leur silhouette, sans avoir à fournir d'effort physique intense. Le protocole standard comprend 6 à 8 séances espacées de 2 à 3 jours. Les résultats sont visibles dès les premières semaines : muscles renforcés, silhouette remodelée, peau plus ferme. Cristal Fit peut être combiné avec la cryolipolyse pour un remodelage corporel complet : élimination de la graisse et renforcement musculaire."
   },
   'epilation-clarity-2': {
     title: 'Épilation Laser Clarity 2',
     description: 'Épilation définitive avec le laser Clarity 2, technologie de pointe',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/epilation%20(1).png" alt="Épilation Laser Clarity 2" className="w-6 h-6" />,
-    color: 'from-orange-500 to-red-500',
     details: [
       'Laser Clarity 2 dernière génération',
       'Traitement de toutes les zones du corps',
@@ -255,14 +218,11 @@ const soinsData: Record<string, SoinData> = {
     duree: '15 minutes à 1 heure selon la zone',
     seances: '6 à 8 séances en moyenne',
     resultats: 'Réduction progressive visible dès la 2ème séance',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/epilation%20(1).png" alt="Épilation Laser Clarity 2" className="w-5 h-5" />,
     longDescription: "L'épilation laser Clarity 2 représente le gold standard de l'épilation définitive. Cette technologie de dernière génération combine deux longueurs d'onde (Alexandrite 755 nm et Nd:YAG 1064 nm) permettant de traiter efficacement et en toute sécurité tous les types de peau et de poil. Le laser Clarity 2 détruit le follicule pileux en ciblant la mélanine contenue dans le poil, empêchant ainsi sa repousse définitive. Le Dr Nadine Baron utilise cette technologie pour traiter toutes les zones du corps : visage (lèvre supérieure, menton, joues), aisselles, maillot (classique, échancré, intégral), jambes (demi-jambes, jambes complètes), bras, dos, torse. Le système de refroidissement intégré Zimmer assure un confort optimal pendant la séance. Le protocole standard comprend 6 à 8 séances espacées de 4 à 8 semaines selon la zone traitée, permettant d'obtenir une réduction définitive de 90 à 95% de la pilosité. Les résultats sont progressifs et visibles dès les premières séances."
   },
   'epilation-apilus': {
     title: 'Épilation Électrique APILUS',
     description: 'Épilation définitive de précision par électrolyse médicale',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/epilation%20(1).png" alt="Épilation Électrique APILUS" className="w-6 h-6" />,
-    color: 'from-yellow-500 to-orange-500',
     details: [
       'Technique d\'épilation définitive par électrolyse',
       'Idéale pour les poils fins, blancs, blonds ou roux',
@@ -274,14 +234,11 @@ const soinsData: Record<string, SoinData> = {
     duree: '15 à 30 minutes',
     seances: 'Variable selon la zone',
     resultats: 'Épilation définitive progressive',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/epilation%20(1).png" alt="Épilation Électrique APILUS" className="w-5 h-5" />,
     longDescription: "L'épilation électrique APILUS est la technique d'épilation définitive de précision par excellence. Contrairement au laser qui cible la mélanine, l'électrolyse détruit le follicule pileux par un courant électrique de très faible intensité, quelle que soit la couleur du poil. Cette technique est donc particulièrement indiquée pour les poils fins, blancs, blonds ou roux que le laser ne peut pas traiter efficacement. Le Dr Nadine Baron utilise l'appareil APILUS, référence mondiale en matière d'électrolyse médicale, pour traiter avec une précision maximale les zones sensibles (sourcils, lèvre supérieure, menton) ou pour éliminer les poils résiduels après un traitement laser. L'épilation électrique est la seule technique reconnue comme véritablement définitive par les autorités sanitaires. Les séances sont courtes et ciblées (15 à 30 minutes), et le nombre de séances varie selon la zone à traiter et la densité pileuse. Cette technique complémentaire au laser permet d'obtenir une épilation définitive totale et parfaite."
   },
   'lumiere-pulsee-lumecca': {
     title: 'Lumière Pulsée LUMECCA',
     description: 'Traitement des taches pigmentaires et lésions vasculaires par IPL',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/epilation%20(1).png" alt="Lumière Pulsée LUMECCA" className="w-6 h-6" />,
-    color: 'from-yellow-400 to-orange-400',
     details: [
       'IPL LUMECCA dernière génération',
       'Traitement des taches pigmentaires et lentigos',
@@ -293,14 +250,11 @@ const soinsData: Record<string, SoinData> = {
     duree: '30 à 45 minutes',
     seances: '1 à 3 séances selon les lésions',
     resultats: 'Amélioration visible dès la première séance',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Traitement%20laser%20carbone-CO2-machine-dr-baron-la-villa-esthetique.png" alt="Lumière Pulsée LUMECCA" className="w-5 h-5" />,
     longDescription: "La Lumière Pulsée Intense (IPL) LUMECCA est la technologie de référence pour traiter les taches pigmentaires, les lésions vasculaires et améliorer globalement la qualité de la peau. LUMECCA est la lampe flash IPL la plus puissante du marché, offrant des résultats spectaculaires en un minimum de séances. Cette technologie utilise un large spectre de lumière filtrée pour cibler sélectivement la mélanine (taches brunes, lentigos solaires) et l'hémoglobine (rougeurs, couperose, angiomes). Le Dr Nadine Baron traite avec LUMECCA les taches de vieillissement, les taches solaires, les lentigos, la couperose, les petits vaisseaux dilatés, et améliore globalement la texture et l'éclat de la peau. Le traitement est rapide (30 à 45 minutes) et généralement 1 à 3 séances suffisent pour obtenir des résultats très satisfaisants. Les taches pigmentaires foncent dans les jours suivant la séance avant de s'éliminer progressivement, révélant une peau plus claire, plus uniforme et rajeunie."
   },
   'laser-co2-deka': {
     title: 'Laser CO2 DEKA',
     description: 'Resurfaçage cutané et traitement des cicatrices par laser CO2 fractionné',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Traitement%20laser%20carbone-CO2-machine-dr-baron-la-villa-esthetique.png" alt="Laser CO2 DEKA" className="w-6 h-6" />,
-    color: 'from-red-600 to-pink-600',
     details: [
       'Laser CO2 fractionné DEKA dernière génération',
       'Resurfaçage cutané pour rajeunissement',
@@ -312,14 +266,11 @@ const soinsData: Record<string, SoinData> = {
     duree: '45 à 60 minutes',
     seances: '1 à 3 séances selon les besoins',
     resultats: 'Amélioration progressive sur 3-6 mois',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Laser%20CO2%20machine%20-%20dr-%20baron.png" alt="Laser CO2 DEKA" className="w-5 h-5" />,
     longDescription: "Le laser CO2 fractionné DEKA est le traitement de référence pour le resurfaçage cutané et le rajeunissement en profondeur de la peau. Cette technologie de pointe crée des micro-colonnes de coagulation thermique dans la peau, stimulant intensément la production de collagène neuf et le renouvellement cellulaire. Le laser CO2 fractionné est particulièrement efficace pour traiter les cicatrices d'acné, les cicatrices chirurgicales, les rides et ridules profondes, les pores dilatés, les vergetures et pour obtenir un rajeunissement global du visage. Le Dr Nadine Baron ajuste précisément les paramètres du laser (profondeur, densité, puissance) selon votre type de peau et vos objectifs esthétiques. Le traitement nécessite généralement 1 à 3 séances espacées de plusieurs mois. Une éviction sociale de quelques jours est à prévoir (rougeurs et desquamation). Les résultats sont progressifs et spectaculaires sur 3 à 6 mois : peau lissée, cicatrices atténuées, rides réduites, teint éclatant et unifié. Le laser CO2 fractionné offre un véritable rajeunissement cutané durable."
   },
   'peelings-medicaux': {
     title: 'Peelings Médicaux',
     description: 'Renouvellement cellulaire par exfoliation contrôlée pour une peau éclatante',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/soin-de-la-peau.png" alt="Peelings Médicaux" className="w-6 h-6" />,
-    color: 'from-green-500 to-emerald-500',
     details: [
       'Peelings superficiels et moyens adaptés à votre peau',
       'Amélioration de la texture et de l\'éclat du teint',
@@ -331,7 +282,6 @@ const soinsData: Record<string, SoinData> = {
     duree: '30 à 45 minutes',
     seances: '1 à 3 séances selon le type de peeling',
     resultats: 'Peau plus lisse et éclatante sous 7-15 jours',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/soin-de-la-peau.png" alt="Peelings Médicaux" className="w-5 h-5" />,
     zones: ['visage', 'cou', 'décolleté'],
     categories: ['soins-visage', 'anti-age'],
     blogLink: '/blog/peelings-superficiels-guide-complet/',
@@ -340,8 +290,6 @@ const soinsData: Record<string, SoinData> = {
   'echographie': {
     title: 'Échographie Esthétique',
     description: 'Diagnostic et suivi des traitements par échographie haute résolution',
-    icon: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Echographie.png" alt="Échographie Esthétique" className="w-6 h-6" />,
-    color: 'from-gray-500 to-blue-500',
     details: [
       'Échographie haute résolution pour diagnostic esthétique',
       'Évaluation de la qualité de la peau et des tissus',
@@ -353,7 +301,6 @@ const soinsData: Record<string, SoinData> = {
     duree: '20 à 30 minutes',
     seances: 'Selon les besoins de diagnostic',
     resultats: 'Diagnostic précis pour traitement optimal',
-    icon_small: <img src="https://fbslsxzirjpyzgqbdkfe.supabase.co/storage/v1/object/public/Images/icones%20medicales/Echographie.png" alt="Échographie Esthétique" className="w-5 h-5" />,
     longDescription: "L'échographie esthétique est un outil de diagnostic de précision qui permet au Dr Nadine Baron d'évaluer avec exactitude la qualité de votre peau et de vos tissus sous-cutanés. Cette technique d'imagerie non invasive utilise des ultrasons pour visualiser en temps réel les différentes couches de la peau (épiderme, derme, hypoderme) et mesurer avec précision leur épaisseur. L'échographie esthétique est particulièrement utile pour diagnostiquer la perte de volume, évaluer le relâchement cutané, mesurer l'épaisseur de la graisse sous-cutanée, détecter les zones à traiter en priorité, et suivre l'évolution des traitements dans le temps. Cet examen permet d'établir un diagnostic précis et objectif, et de personnaliser au mieux votre protocole de traitement. L'échographie esthétique peut être réalisée avant le traitement (diagnostic initial), pendant (ajustement du protocole) et après (évaluation des résultats). C'est un outil précieux pour optimiser vos résultats et assurer un suivi médical rigoureux."
   }
 };
@@ -463,34 +410,13 @@ const faqData: Record<string, { question: string; answer: string }[]> = {
   ],
 };
 
-export default function TreatmentPage() {
-  const params = useParams();
-  const slug = params.slug as string;
-  const soin = soinsData[slug];
+export function generateStaticParams() {
+  return Object.keys(soinsData).map(slug => ({ slug }))
+}
 
-  // Si le traitement n'existe pas, afficher une erreur 404
-  if (!soin) {
-    return (
-      <>
-        <Navbar />
-        <main className="pt-16 min-h-screen">
-          <div className="container py-20 text-center">
-            <h1 className="text-4xl font-outfit font-bold text-neutral-900 mb-4">
-              Traitement non trouvé
-            </h1>
-            <p className="text-neutral-600 mb-8">
-              Le traitement que vous recherchez n'existe pas.
-            </p>
-            <a href="/actes/" className="btn-primary-villa">
-              Voir tous les traitements
-            </a>
-          </div>
-        </main>
-        <Footer />
-      </>
-    );
-  }
-
+export default function TreatmentPage({ params: { slug } }: { params: { slug: string } }) {
+  if (!Object.prototype.hasOwnProperty.call(soinsData, slug)) notFound()
+  const soin = soinsData[slug]
   return (
     <>
       {/* Schema JSON-LD pour le traitement médical */}
@@ -507,31 +433,12 @@ export default function TreatmentPage() {
               '@type': 'MedicalProcedure',
               name: soin.title,
               description: soin.longDescription || soin.description,
-              procedureType: 'Aesthetic Medicine',
+              image: new URL(mediaUrl('/soins/' + soins[slug].file), site).href,
               followup: soin.seances,
               preparation: 'Consultation médicale préalable obligatoire',
               howPerformed: soin.details.join(' '),
-              medicalSpecialty: 'Médecine Esthétique'
             },
-            provider: {
-              '@type': 'MedicalBusiness',
-              name: 'La Villa Esthétique',
-              url: 'https://lavillaesthetique-toulouse.com/',
-              telephone: '+33562140410',
-              email: 'dr.baron.nadine@gmail.com',
-              address: {
-                '@type': 'PostalAddress',
-                streetAddress: '286 Avenue de Lardenne',
-                addressLocality: 'Toulouse',
-                postalCode: '31100',
-                addressCountry: 'FR'
-              },
-              founder: {
-                '@type': 'Person',
-                name: 'Dr Nadine Baron',
-                jobTitle: 'Médecin Esthétique'
-              }
-            },
+            publisher: { '@id': site + '/#organization' },
             breadcrumb: {
               '@type': 'BreadcrumbList',
               itemListElement: [
@@ -561,37 +468,27 @@ export default function TreatmentPage() {
 
       <Navbar />
 
-      <main className="pt-16">
-        <div className="container">
-          <Breadcrumbs items={[
-            { label: 'Soins', href: '/actes/' },
-            { label: soin.title }
-          ]} />
-        </div>
-
+      <main id="main-content" className="pt-16 sm:pt-20">
         {/* Hero Section */}
         <section className="py-12 bg-gradient-to-br from-neutral-50 to-brand-subtle">
           <div className="container">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
+            <div
+
+
+
               className="max-w-5xl mx-auto"
             >
-              <div className="flex flex-col md:flex-row items-start gap-6 mb-8">
-                <div className={`flex items-center justify-center w-20 h-20 bg-gradient-to-br ${soin.color} rounded-3xl text-white flex-shrink-0 shadow-xl`}>
-                  <div className="w-10 h-10 flex items-center justify-center">
-                    {soin.icon}
-                  </div>
-                </div>
-                <div className="flex-1">
-                  <h1 className="text-4xl lg:text-5xl font-outfit font-bold text-neutral-900 mb-4">
+              <div className="grid md:grid-cols-[1.2fr_1fr] items-center gap-8 mb-8">
+                <div>
+                  <p className="font-semibold text-sm text-brand mb-4">La Villa Esthétique · Toulouse Lardenne</p>
+                  <h1 className="text-3xl lg:text-5xl font-outfit font-bold text-neutral-900 mb-4">
                     {soin.title}
                   </h1>
                   <p className="text-xl text-neutral-700 leading-relaxed">
                     {soin.description}
                   </p>
                 </div>
+                <SoinIllustration slug={slug} priority />
               </div>
 
               {/* Quick Info Cards */}
@@ -618,7 +515,7 @@ export default function TreatmentPage() {
                   <p className="text-neutral-600">{soin.resultats}</p>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </section>
 
@@ -631,10 +528,10 @@ export default function TreatmentPage() {
                 <div className="lg:col-span-2 space-y-8">
                   {/* Long Description */}
                   {soin.longDescription && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.6, delay: 0.1 }}
+                    <div
+
+
+
                       className="bg-white rounded-2xl p-8 shadow-lg border border-neutral-200"
                     >
                       <h2 className="text-2xl font-outfit font-bold text-neutral-900 mb-4">
@@ -643,14 +540,14 @@ export default function TreatmentPage() {
                       <p className="text-neutral-700 leading-relaxed text-lg">
                         {soin.longDescription}
                       </p>
-                    </motion.div>
+                    </div>
                   )}
 
                   {/* Details */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.2 }}
+                  <div
+
+
+
                     className="bg-white rounded-2xl p-8 shadow-lg border border-neutral-200"
                   >
                     <h2 className="text-2xl font-outfit font-bold text-neutral-900 mb-6 flex items-center gap-2">
@@ -667,13 +564,13 @@ export default function TreatmentPage() {
                         </div>
                       ))}
                     </div>
-                  </motion.div>
+                  </div>
 
                   {/* Medical Disclaimer */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.3 }}
+                  <div
+
+
+
                     className="bg-blue-50 rounded-2xl p-6 border border-blue-200"
                   >
                     <div className="flex items-start gap-3">
@@ -687,16 +584,16 @@ export default function TreatmentPage() {
                         </p>
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 </div>
 
                 {/* Right Column - Sidebar */}
                 <div className="lg:col-span-1 space-y-6">
                   {/* CTA Card */}
-                  <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.6, delay: 0.2 }}
+                  <div
+
+
+
                     className="bg-gradient-to-br from-brand to-laser rounded-2xl p-6 text-white shadow-xl sticky top-24"
                   >
                     <h3 className="text-2xl font-outfit font-bold mb-4">
@@ -723,13 +620,13 @@ export default function TreatmentPage() {
                         05 62 14 04 10
                       </a>
                     </div>
-                  </motion.div>
+                  </div>
 
                   {/* Pricing Info */}
-                  <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.6, delay: 0.3 }}
+                  <div
+
+
+
                     className="bg-white rounded-2xl p-6 shadow-lg border border-neutral-200"
                   >
                     <div className="flex items-center gap-2 mb-3">
@@ -741,13 +638,13 @@ export default function TreatmentPage() {
                     <p className="text-sm text-neutral-700 leading-relaxed">
                       Les tarifs dépendent de la zone à traiter, de votre type de peau et du protocole personnalisé. Un devis détaillé vous sera remis lors de votre consultation.
                     </p>
-                  </motion.div>
+                  </div>
 
                   {/* Safety Info */}
-                  <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.6, delay: 0.4 }}
+                  <div
+
+
+
                     className="bg-white rounded-2xl p-6 shadow-lg border border-neutral-200"
                   >
                     <div className="flex items-center gap-2 mb-3">
@@ -774,7 +671,7 @@ export default function TreatmentPage() {
                         <span>Produits certifiés CE</span>
                       </li>
                     </ul>
-                  </motion.div>
+                  </div>
                 </div>
               </div>
             </div>

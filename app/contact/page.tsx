@@ -2,7 +2,6 @@
 
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
-import { Breadcrumbs } from '@/components/breadcrumbs';
 import { FAQ } from '@/components/faq';
 import { Calendar, ArrowRight, MapPin, Phone, Mail, Clock, Send, MessageCircle, User, FileText } from 'lucide-react';
 import { useState } from 'react';
@@ -130,11 +129,7 @@ export default function ContactPage() {
 
       <Navbar />
 
-      <main className="pt-16">
-        <div className="container">
-          <Breadcrumbs items={[{ label: 'Contact' }]} />
-        </div>
-
+      <main id="main-content" className="pt-16 sm:pt-20">
         {/* Hero */}
         <section className="py-12 bg-gradient-to-br from-neutral-50 to-brand-subtle">
           <div className="container">

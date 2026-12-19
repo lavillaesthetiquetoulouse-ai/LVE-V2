@@ -1,14 +1,13 @@
-import { Metadata } from 'next';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
-import { Breadcrumbs } from '@/components/breadcrumbs';
 import { Calendar, ArrowRight, Award, Users, Shield, Heart, Clock, MapPin, Phone, Mail } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'À propos du Dr Nadine Baron | Villa Esthétique & Laser pas cher Toulouse',
-  description: 'Découvrez le Dr Nadine Baron, médecin esthétique à Toulouse Lardenne. Formation, expertise, équipements de pointe pour votre sécurité et votre beauté.',
-  keywords: 'Dr Nadine Baron, médecin esthétique, Toulouse, Lardenne, formation, expertise, équipements'
-};
+import { pageMetadata } from '@/lib/seo'
+
+export const metadata = pageMetadata('/a-propos/',
+  'Dr Nadine Baron, médecin esthétique à Toulouse Lardenne',
+  'Découvrez le parcours du Dr Nadine Baron, ses formations et son approche de la consultation en médecine esthétique à La Villa Esthétique à Toulouse.')
+
 
 const formations = [
   'Diplôme de Docteur en Médecine',
@@ -141,11 +140,7 @@ export default function AProposPage() {
 
       <Navbar />
 
-      <main className="pt-16">
-        <div className="container">
-          <Breadcrumbs items={[{ label: 'À propos' }]} />
-        </div>
-
+      <main id="main-content" className="pt-16 sm:pt-20">
         {/* Hero */}
         <section className="py-12 bg-gradient-to-br from-neutral-50 to-brand-subtle">
           <div className="container">

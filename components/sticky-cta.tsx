@@ -29,6 +29,8 @@ export function StickyCTA() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [pathname]);
 
+  if (pathname.startsWith("/greffe-cheveux-toulouse")) return null;
+
   return (
     <AnimatePresence>
       {isVisible && (
